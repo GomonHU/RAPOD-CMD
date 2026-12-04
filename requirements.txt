@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+scikit-learn
+pyyaml
+cantera>=3.0
+streamlit>=1.40
+joblib
+matplotlib
+seaborn
+pytest

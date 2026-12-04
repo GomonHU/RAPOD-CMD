@@ -1,0 +1,27 @@
+Zero-RK for Optima++ - portable serial build (no MPI)
+Source: https://github.com/llnl/zero-rk @ 3ef668d (2026-11-20), SUNDIALS 5.8.0, SuperLU 5.3.0
+Fully static x86-64 Linux binaries: no system libraries, no install step, no absolute paths.
+
+Install: unpack in the Optima++ root folder (the one containing bin/ and executables/):
+    tar xzf zero-rk-optimapp-portable.tar.gz
+That's all - Optima++'s default paths are used:
+  executables/zero-rk/*.x                 solvers Optima++ calls directly
+  executables/scripts/flamesolver.py      found by executables/zero-rk_[un]steady.py,
+                                          locates ../zero-rk relative to itself
+No settings/solverSettings.yml is needed (ZRK_PATH is not used).
+Flame speeds also need python3 with numpy and pyyaml.
+
+Solvers:
+  constVolumeWSR.x                  shock tube IDT, concentration profiles
+  constVolumePSR.x                  jet-stirred reactor
+  variable_volume.x                 RCM
+  premixed_unsteady_flame_solver.x  laminar flame speed (start-up)
+  premixed_steady_flame_solver.x    laminar flame speed (steady)
+  lewisGenerator.x                  Lewis numbers for flame runs
+
+Flames run on 1 core each (no *_mpi.x): use NPROCS_UNSTEADY 1 / NPROCS_STEADY 1
+and raise THREAD_LIMIT to run several flames at once. flamesolver.py falls back
+to the serial solvers automatically when MPI is requested.
+
+Tested with Optima++ v2.5.2-15 from a fresh folder without solverSettings.yml:
+MechTest_ZRK_IDT 24/24, _JSR 31/31, _RCM 5/5, FlameDatabase_ZRK_init (n-butanol flame) OK.

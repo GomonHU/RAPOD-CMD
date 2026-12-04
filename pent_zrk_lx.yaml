@@ -1,0 +1,45 @@
+# n-pentanol, Zero-RK reduction on the measured datasets (Linux file names; Windows x*.xml ids in comments) (JSR + shock tube with ZRK,
+# RCM with OpenSMOKE: Zero-RK diverges on the noisy pre-compression volume traces).
+name: pent_zrk_lx
+mech_file: mechanisms/C3Mech401_nC5OH_s718_A_cantera.inp
+tran_file: mechanisms/C3MechV4.0.1_nC5OH_extended.TRAN
+solver: ZRK
+threads: 2
+method: DRGEP
+target_species: [NC5H11OH, O2, OH, HO2, H2O2, CO]
+keep_species: [N2, AR, HE, H2O]
+keep_rule: {min_carbon: 5, max_carbon: 5, min_oxygen: 1, regex: "", follow_dependencies: false}
+selective:
+  enabled: true
+  core_sources: [NC5H11OH]
+  core_eps: auto
+  max_evaluations: 6
+  error_share: 0.5
+  protect_core_reactions: true
+  core_as_sources: false
+error: {metric: relative, floor: 0.02}
+tolerance: 0.1
+targets:
+  # JSR 10 atm (phi 0.35 / 1 / 4) and 1 atm (phi 0.5 / 1 / 2): low, NTC/mid and high T
+  - {xml: JSR_Dagaut_phi035, points: "2,6,11", metric: log, tolerance: 0.15}
+  - {xml: JSR_Dagaut_phi100, points: "3,8,14", metric: log, tolerance: 0.15}
+  - {xml: JSR_Dagaut_phi400, points: "3,9,15", metric: log, tolerance: 0.15}
+  - {xml: JSR_Pelucci_phi05, points: "8,15,22", metric: log, tolerance: 0.15}
+  - {xml: JSR_Pelucci_phi20, points: "8,15,22", metric: log, tolerance: 0.15}
+  # shock tube IDT, three mixtures x two pressures
+  - {xml: HPST_phi05p15, points: "1,4,7"}
+  - {xml: HPST_phi05p30, points: "1,5,9"}
+  - {xml: HPST_phi10p15, points: "1,4,8"}
+  - {xml: HPST_phi10p30, points: "1,5,10"}
+  - {xml: HPST_phi20p15, points: "1,3,6"}
+  - {xml: HPST_phi20p30, points: "1,5,9"}
+  # RCM IDT (low T / NTC), OpenSMOKE
+  - {xml: RCM_phi05p15mix2, points: "2,4", solver: OS}   # point 1 (318 K, near the ignition limit) varies by 8 % between almost identical mechanisms
+  - {xml: RCM_phi20p15, points: "1,6", solver: OS}
+eps_start: 0.01
+max_evaluations: 10
+sampling: {dT: 15, log_time_points: 25, max_points: 80}
+sensitivity_stage: {enabled: false}
+reaction_pruning: {enabled: true, max_evaluations: 6}
+workdir: rapod
+keep_optima_outputs: true

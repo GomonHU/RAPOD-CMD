@@ -1,0 +1,55 @@
+<experiment>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/x57407</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>2</minor>
+    </ReSpecThVersion>
+    <bibliographyLink>
+        <description>TODO</description>
+        <referenceDOI>TODO</referenceDOI>
+        <location>TODO</location>
+        <details>
+            <author>TODO</author>
+            <journal>TODO</journal>
+            <pages>TODO</pages>
+            <title>TODO</title>
+            <volume>TODO</volume>
+            <year>TODO</year>
+        </details>
+    </bibliographyLink>
+    <experimentType>ignition delay measurement</experimentType>
+    <apparatus>
+        <kind>shock tube</kind>
+        <mode>reflected shock</mode>
+    </apparatus>
+    <commonProperties>
+        <property name="initial composition"  sourcetype="reported" >
+            <component><speciesLink preferredKey="O2"        CAS="7782-44-7"  InChI="1S/O2/c1-2"                            SMILES="O=O"     chemName="oxygen"     /><amount units="mole fraction" >0.20709932</amount></component>
+            <component><speciesLink preferredKey="N2"        CAS="7727-37-9"  InChI="1S/N2/c1-2"                            SMILES="N#N"     chemName="nitrogen"   /><amount units="mole fraction" >0.77909385</amount></component>
+            <component><speciesLink preferredKey="NC5H11OH"  CAS="71-41-0"    InChI="1S/C5H12O/c1-2-3-4-5-6/h6H,2-5H2,1H3"  SMILES="CCCCCO"  chemName="n-pentanol" /><amount units="mole fraction" >0.13806812E-01</amount></component>
+            <component><speciesLink preferredKey="He"        CAS="7440-59-7"  InChI="1S/He"                                 SMILES="[He]"    chemName="helium"     /><amount units="mole fraction" >0.99999999e-10</amount></component>
+            <component><speciesLink preferredKey="H2O"       CAS="7732-18-5"  InChI="1S/H2O/h1H2"                           SMILES="O"       chemName="water"      /><amount units="mole fraction" >0.99999999e-08</amount></component>
+        </property>
+            <property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"       reference="ignition delay"  kind="relative"  method="combined from scatter and reported uncertainty" ><value>0.120</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"     id="x1"   label="T"    sourcetype="reported"  units="K"   />
+        <property name="ignition delay"  id="x2"   label="tau"  sourcetype="reported"  units="ms"  />
+        <property name="pressure"        id="x3"   label="P"    sourcetype="reported"  units="atm" />
+
+        <dataPoint> <x1>990.1</x1> <x2>1.634</x2><x3>14.638</x3></dataPoint>
+        <dataPoint><x1>1034.1</x1> <x2>1.039</x2><x3>14.465</x3></dataPoint>
+        <dataPoint><x1>1047.2</x1> <x2>0.915</x2><x3>14.897</x3></dataPoint>
+        <dataPoint><x1>1105.7</x1><x2>0.4116</x2><x3>15.158</x3></dataPoint>
+        <dataPoint><x1>1175.8</x1><x2>0.2114</x2> <x3>15.74</x3></dataPoint>
+        <dataPoint><x1>1211.6</x1><x2>0.1528</x2><x3>15.319</x3></dataPoint>
+        <dataPoint>  <x1>1258</x1><x2>0.0916</x2><x3>15.171</x3></dataPoint>
+    </dataGroup>
+    <ignitionType target="p" type="d/dt max"/>
+    <comment>First try</comment>
+</experiment>

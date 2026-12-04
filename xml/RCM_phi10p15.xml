@@ -1,0 +1,689 @@
+<experiment>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>10.24388/x57407</fileDOI>
+    <fileVersion>
+        <major>1</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>2</minor>
+    </ReSpecThVersion>
+    <bibliographyLink>
+        <description>TODO</description>
+        <referenceDOI>TODO</referenceDOI>
+        <location>TODO</location>
+        <details>
+            <author>TODO</author>
+            <journal>TODO</journal>
+            <pages>TODO</pages>
+            <title>TODO</title>
+            <volume>TODO</volume>
+            <year>TODO</year>
+        </details>
+    </bibliographyLink>
+    <experimentType>ignition delay measurement</experimentType>
+    <apparatus>
+    <kind>rapid compression machine</kind>
+    </apparatus>
+    <commonProperties>
+        <property name="initial composition"  sourcetype="reported" >
+            <component><speciesLink preferredKey="NC5H11OH"  CAS="71-41-0"    InChI="1S/C5H12O/c1-2-3-4-5-6/h6H,2-5H2,1H3"  SMILES="CCCCCO"  chemName="n-pentanol" /><amount units="mole fraction" >0.27237566E-01</amount></component>
+            <component><speciesLink preferredKey="Ar"        CAS="7440-37-1"  InChI="1S/Ar"                                 SMILES="[Ar]"    chemName="argon"      /><amount units="mole fraction" >0.99999999e-10</amount></component>
+            <component><speciesLink preferredKey="O2"        CAS="7782-44-7"  InChI="1S/O2/c1-2"                            SMILES="O=O"     chemName="oxygen"     /><amount units="mole fraction" >0.20428174	</amount></component>
+            <component><speciesLink preferredKey="N2"        CAS="7727-37-9"  InChI="1S/N2/c1-2"                            SMILES="N#N"     chemName="nitrogen"   /><amount units="mole fraction" >0.76848068	</amount></component>
+            <component><speciesLink preferredKey="He"        CAS="7440-59-7"  InChI="1S/He"                                 SMILES="[He]"    chemName="helium"     /><amount units="mole fraction" >0.99999999e-10</amount></component>
+            <component><speciesLink preferredKey="H2O"       CAS="7732-18-5"  InChI="1S/H2O/h1H2"                           SMILES="O"       chemName="water"      /><amount units="mole fraction" >0.99999999e-08</amount></component>
+        </property>
+	<property name="evaluated standard deviation"  sourcetype="estimated"  units="unitless"       reference="ignition delay"  kind="relative"  method="combined from scatter and reported uncertainty" ><value>0.197</value></property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"     id="x2"   label="T"    sourcetype="reported"  units="K"   />
+        <property name="ignition delay"  id="x3"   label="tau"  sourcetype="reported"  units="ms"  />
+        <property name="pressure"        id="x1"   label="P"    sourcetype="reported"  units="atm" />
+
+        <dataPoint><x1>0.83000224	</x1><x2>333.15000	</x2> <x3>162.9	</x3></dataPoint>
+        <dataPoint><x1>0.83000224	</x1><x2>348.15000	</x2> <x3>40.115	</x3></dataPoint>
+        <dataPoint><x1>0.83000224	</x1><x2>363.15000	</x2> <x3>13.53	</x3></dataPoint>
+        <dataPoint><x1>0.83493686	</x1><x2>378.15000	</x2> <x3>7.759	</x3></dataPoint>
+        <dataPoint><x1>0.84974070	</x1><x2>394.15000	</x2> <x3>6.0305	</x3></dataPoint>
+        <dataPoint><x1>0.85960993	</x1><x2>424.15000	</x2> <x3>6.7215	</x3></dataPoint>
+    </dataGroup>
+    <ignitionType target="p" type="d/dt max"/>
+    <comment>First try</comment>
+    <dataGroup id="dg2" label="V-t history" dataPointLink="1">
+        <property name="time"    id="x4"   label="t"            sourcetype="calculated"  units="s"   />
+        <property name="volume"  id="x5"   label="V"            sourcetype="calculated"  units="cm3" />
+
+        <dataPoint><x4> 0.0000000    </x4><x5> 1.0000000</x5></dataPoint>
+        <dataPoint><x4>0.89068473E-04</x4><x5>0.95192631</x5></dataPoint>
+        <dataPoint><x4>0.10524466E-02</x4><x5>0.96030988</x5></dataPoint>
+        <dataPoint><x4>0.11523084E-02</x4><x5> 1.0364178</x5></dataPoint>
+        <dataPoint><x4>0.16422645E-02</x4><x5> 1.0363799</x5></dataPoint>
+        <dataPoint><x4>0.19486170E-02</x4><x5>0.96099262</x5></dataPoint>
+        <dataPoint><x4>0.29918869E-02</x4><x5>0.97769189</x5></dataPoint>
+        <dataPoint><x4>0.61812699E-02</x4><x5>0.96226701</x5></dataPoint>
+        <dataPoint><x4>0.98543707E-02</x4><x5> 1.0037178</x5></dataPoint>
+        <dataPoint><x4>0.11587771E-01</x4><x5>0.93571676</x5></dataPoint>
+        <dataPoint><x4>0.12803530E-01</x4><x5> 1.0154291</x5></dataPoint>
+        <dataPoint><x4>0.13196754E-01</x4><x5> 1.0525846</x5></dataPoint>
+        <dataPoint><x4>0.13261096E-01</x4><x5> 1.0086673</x5></dataPoint>
+        <dataPoint><x4>0.13609439E-01</x4><x5> 1.0263425</x5></dataPoint>
+        <dataPoint><x4>0.13728070E-01</x4><x5>0.94180208</x5></dataPoint>
+        <dataPoint><x4>0.14667643E-01</x4><x5> 1.0317465</x5></dataPoint>
+        <dataPoint><x4>0.14743827E-01</x4><x5>0.97838961</x5></dataPoint>
+        <dataPoint><x4>0.15228117E-01</x4><x5>0.95052259</x5></dataPoint>
+        <dataPoint><x4>0.15455444E-01</x4><x5> 1.0430909</x5></dataPoint>
+        <dataPoint><x4>0.15605433E-01</x4><x5> 1.0071237</x5></dataPoint>
+        <dataPoint><x4>0.15859144E-01</x4><x5> 1.0264673</x5></dataPoint>
+        <dataPoint><x4>0.17115795E-01</x4><x5>0.92223446</x5></dataPoint>
+        <dataPoint><x4>0.17333143E-01</x4><x5>0.97746270</x5></dataPoint>
+        <dataPoint><x4>0.17942460E-01</x4><x5> 1.0173431</x5></dataPoint>
+        <dataPoint><x4>0.20596497E-01</x4><x5> 1.0146503</x5></dataPoint>
+        <dataPoint><x4>0.20695709E-01</x4><x5> 1.0601941</x5></dataPoint>
+        <dataPoint><x4>0.20806855E-01</x4><x5>0.95429778</x5></dataPoint>
+        <dataPoint><x4>0.20851830E-01</x4><x5>0.94816971</x5></dataPoint>
+        <dataPoint><x4>0.20974349E-01</x4><x5> 1.0246824</x5></dataPoint>
+        <dataPoint><x4>0.21067999E-01</x4><x5>0.98711285</x5></dataPoint>
+        <dataPoint><x4>0.23916132E-01</x4><x5>0.95447684</x5></dataPoint>
+        <dataPoint><x4>0.24015355E-01</x4><x5> 1.0156267</x5></dataPoint>
+        <dataPoint><x4>0.28639349E-01</x4><x5>0.94769409</x5></dataPoint>
+        <dataPoint><x4>0.28803095E-01</x4><x5>0.97725482</x5></dataPoint>
+        <dataPoint><x4>0.45243109E-01</x4><x5> 1.0023080</x5></dataPoint>
+        <dataPoint><x4>0.47766846E-01</x4><x5> 1.0300405</x5></dataPoint>
+        <dataPoint><x4>0.47850869E-01</x4><x5>0.97324189</x5></dataPoint>
+        <dataPoint><x4>0.49558134E-01</x4><x5>0.95686353</x5></dataPoint>
+        <dataPoint><x4>0.49840784E-01</x4><x5>0.98158908</x5></dataPoint>
+        <dataPoint><x4>0.61806373E-01</x4><x5>0.96472580</x5></dataPoint>
+        <dataPoint><x4>0.61943789E-01</x4><x5> 1.0425487</x5></dataPoint>
+        <dataPoint><x4>0.62750603E-01</x4><x5>0.96977211</x5></dataPoint>
+        <dataPoint><x4>0.64768249E-01</x4><x5>0.98380733</x5></dataPoint>
+        <dataPoint><x4>0.64946271E-01</x4><x5> 1.0202146</x5></dataPoint>
+        <dataPoint><x4>0.65051508E-01</x4><x5>0.94952175</x5></dataPoint>
+        <dataPoint><x4>0.66208301E-01</x4><x5>0.95393915</x5></dataPoint>
+        <dataPoint><x4>0.66508160E-01</x4><x5>0.94926540</x5></dataPoint>
+        <dataPoint><x4>0.66604221E-01</x4><x5> 1.0187707</x5></dataPoint>
+        <dataPoint><x4>0.67091865E-01</x4><x5> 1.0298754</x5></dataPoint>
+        <dataPoint><x4>0.67166634E-01</x4><x5>0.99017099</x5></dataPoint>
+        <dataPoint><x4>0.69961809E-01</x4><x5> 1.0179042</x5></dataPoint>
+        <dataPoint><x4>0.70045368E-01</x4><x5> 1.0580960</x5></dataPoint>
+        <dataPoint><x4>0.70293862E-01</x4><x5>0.93948092</x5></dataPoint>
+        <dataPoint><x4>0.71324153E-01</x4><x5> 1.0142241</x5></dataPoint>
+        <dataPoint><x4>0.71544722E-01</x4><x5>0.92555446</x5></dataPoint>
+        <dataPoint><x4>0.71623465E-01</x4><x5>0.98776181</x5></dataPoint>
+        <dataPoint><x4>0.73271515E-01</x4><x5> 1.0186241</x5></dataPoint>
+        <dataPoint><x4>0.74898520E-01</x4><x5> 1.0211206</x5></dataPoint>
+        <dataPoint><x4>0.75000588E-01</x4><x5>0.94781464</x5></dataPoint>
+        <dataPoint><x4>0.75255451E-01</x4><x5>0.92912068</x5></dataPoint>
+        <dataPoint><x4>0.76289756E-01</x4><x5> 1.0303641</x5></dataPoint>
+        <dataPoint><x4>0.76516562E-01</x4><x5>0.97124308</x5></dataPoint>
+        <dataPoint><x4>0.76999947E-01</x4><x5> 1.0220053</x5></dataPoint>
+        <dataPoint><x4>0.77123671E-01</x4><x5>0.96749518</x5></dataPoint>
+        <dataPoint><x4>0.77369924E-01</x4><x5>0.95452493</x5></dataPoint>
+        <dataPoint><x4>0.78631960E-01</x4><x5> 1.0135264</x5></dataPoint>
+        <dataPoint><x4>0.79643056E-01</x4><x5>0.99025752</x5></dataPoint>
+        <dataPoint><x4>0.80461186E-01</x4><x5>0.94070037</x5></dataPoint>
+        <dataPoint><x4>0.81639994E-01</x4><x5>0.96385767</x5></dataPoint>
+        <dataPoint><x4>0.83097385E-01</x4><x5>0.93576560</x5></dataPoint>
+        <dataPoint><x4>0.83271422E-01</x4><x5>0.95874282</x5></dataPoint>
+        <dataPoint><x4>0.83358390E-01</x4><x5> 1.0292523</x5></dataPoint>
+        <dataPoint><x4>0.83675287E-01</x4><x5>0.98114568</x5></dataPoint>
+        <dataPoint><x4>0.84382433E-01</x4><x5> 1.0144412</x5></dataPoint>
+        <dataPoint><x4>0.84513967E-01</x4><x5>0.92371881</x5></dataPoint>
+        <dataPoint><x4>0.84676737E-01</x4><x5>0.90149619</x5></dataPoint>
+        <dataPoint><x4>0.85425465E-01</x4><x5>0.91267021</x5></dataPoint>
+        <dataPoint><x4>0.85542739E-01</x4><x5>0.97622036</x5></dataPoint>
+        <dataPoint><x4>0.85923256E-01</x4><x5>0.95014075</x5></dataPoint>
+        <dataPoint><x4>0.86439906E-01</x4><x5>0.87792244</x5></dataPoint>
+        <dataPoint><x4>0.87317015E-01</x4><x5>0.86465483</x5></dataPoint>
+        <dataPoint><x4>0.89474586E-01</x4><x5>0.76688625</x5></dataPoint>
+        <dataPoint><x4>0.92302181E-01</x4><x5>0.61945714</x5></dataPoint>
+        <dataPoint><x4>0.93277763E-01</x4><x5>0.54045229</x5></dataPoint>
+        <dataPoint><x4>0.93404882E-01</x4><x5>0.55288943</x5></dataPoint>
+        <dataPoint><x4>0.95428683E-01</x4><x5>0.41972814</x5></dataPoint>
+        <dataPoint><x4>0.96599779E-01</x4><x5>0.34372861</x5></dataPoint>
+        <dataPoint><x4>0.97354897E-01</x4><x5>0.29424249</x5></dataPoint>
+        <dataPoint><x4>0.97956582E-01</x4><x5>0.25405628</x5></dataPoint>
+        <dataPoint><x4>0.98561369E-01</x4><x5>0.21358284</x5></dataPoint>
+        <dataPoint><x4>0.99161177E-01</x4><x5>0.17639575</x5></dataPoint>
+        <dataPoint><x4>0.10018343    </x4><x5>0.12360510</x5></dataPoint>
+        <dataPoint><x4>0.10086550    </x4><x5>0.11183755</x5></dataPoint>
+        <dataPoint><x4>0.10129682    </x4><x5>0.11100409</x5></dataPoint>
+        <dataPoint><x4>0.10445255    </x4><x5>0.11501663</x5></dataPoint>
+        <dataPoint><x4>0.11329190    </x4><x5>0.11882287</x5></dataPoint>
+        <dataPoint><x4>0.13861786    </x4><x5>0.12320039</x5></dataPoint>
+        <dataPoint><x4>0.20100740    </x4><x5>0.12834368</x5></dataPoint>
+        <dataPoint><x4>0.30266158    </x4><x5>0.13382327</x5></dataPoint>
+        <dataPoint><x4>0.49970048    </x4><x5>0.14206740</x5></dataPoint>
+        <dataPoint><x4>0.49995000    </x4><x5>0.14216057</x5></dataPoint>
+    </dataGroup>
+    <dataGroup id="dg3" label="V-t history" dataPointLink="2">
+    <property name="time"    id="x4"   label="t"            sourcetype="calculated"  units="s"   />
+    <property name="volume"  id="x5"   label="V"            sourcetype="calculated"  units="cm3" />
+        <dataPoint><x4> 0.0000000     </x4><x5> 1.0000000</x5></dataPoint>
+        <dataPoint><x4>0.11506554E-03 </x4><x5> 1.0426505</x5></dataPoint>
+        <dataPoint><x4>0.34329797E-03 </x4><x5> 1.0266822</x5></dataPoint>
+        <dataPoint><x4>0.49385456E-03 </x4><x5>0.93618434</x5></dataPoint>
+        <dataPoint><x4>0.12793332E-02 </x4><x5>0.99599994</x5></dataPoint>
+        <dataPoint><x4>0.13997232E-02 </x4><x5>0.92888534</x5></dataPoint>
+        <dataPoint><x4>0.17190641E-02 </x4><x5>0.96063394</x5></dataPoint>
+        <dataPoint><x4>0.19411291E-02 </x4><x5> 1.0540287</x5></dataPoint>
+        <dataPoint><x4>0.20918213E-02 </x4><x5> 1.0075836</x5></dataPoint>
+        <dataPoint><x4>0.33343142E-02 </x4><x5> 1.0064087</x5></dataPoint>
+        <dataPoint><x4>0.34130134E-02 </x4><x5>0.95994430</x5></dataPoint>
+        <dataPoint><x4>0.39349664E-02 </x4><x5> 1.0278655</x5></dataPoint>
+        <dataPoint><x4>0.43355989E-02 </x4><x5>0.95243054</x5></dataPoint>
+        <dataPoint><x4>0.58999619E-02 </x4><x5> 1.0056190</x5></dataPoint>
+        <dataPoint><x4>0.67846764E-02 </x4><x5>0.98189848</x5></dataPoint>
+        <dataPoint><x4>0.86588392E-02 </x4><x5> 1.0065866</x5></dataPoint>
+        <dataPoint><x4>0.88217444E-02 </x4><x5>0.94835240</x5></dataPoint>
+        <dataPoint><x4>0.96782558E-02 </x4><x5>0.94130571</x5></dataPoint>
+        <dataPoint><x4>0.10639175E-01 </x4><x5> 1.0334743</x5></dataPoint>
+        <dataPoint><x4>0.11813443E-01 </x4><x5>0.95228859</x5></dataPoint>
+        <dataPoint><x4>0.11900419E-01 </x4><x5> 1.0213288</x5></dataPoint>
+        <dataPoint><x4>0.13046298E-01 </x4><x5> 1.0087541</x5></dataPoint>
+        <dataPoint><x4>0.13124027E-01 </x4><x5>0.94059982</x5></dataPoint>
+        <dataPoint><x4>0.14483437E-01 </x4><x5> 1.0029968</x5></dataPoint>
+        <dataPoint><x4>0.15453490E-01 </x4><x5>0.95097117</x5></dataPoint>
+        <dataPoint><x4>0.17016507E-01 </x4><x5>0.94115111</x5></dataPoint>
+        <dataPoint><x4>0.19657551E-01 </x4><x5> 1.0217251</x5></dataPoint>
+        <dataPoint><x4>0.20009998E-01 </x4><x5>0.94528012</x5></dataPoint>
+        <dataPoint><x4>0.21764662E-01 </x4><x5>0.94468373</x5></dataPoint>
+        <dataPoint><x4>0.21847641E-01 </x4><x5> 1.0122379</x5></dataPoint>
+        <dataPoint><x4>0.22190331E-01 </x4><x5> 1.0047422</x5></dataPoint>
+        <dataPoint><x4>0.22261882E-01 </x4><x5>0.94330261</x5></dataPoint>
+        <dataPoint><x4>0.22880834E-01 </x4><x5>0.95020675</x5></dataPoint>
+        <dataPoint><x4>0.22986700E-01 </x4><x5> 1.0199332</x5></dataPoint>
+        <dataPoint><x4>0.27741972E-01 </x4><x5>0.94053554</x5></dataPoint>
+        <dataPoint><x4>0.29168340E-01 </x4><x5>0.94256523</x5></dataPoint>
+        <dataPoint><x4>0.29550182E-01 </x4><x5>0.99392418</x5></dataPoint>
+        <dataPoint><x4>0.30307426E-01 </x4><x5> 1.0308414</x5></dataPoint>
+        <dataPoint><x4>0.30452809E-01 </x4><x5>0.95395331</x5></dataPoint>
+        <dataPoint><x4>0.30568054E-01 </x4><x5>0.97664666</x5></dataPoint>
+        <dataPoint><x4>0.39794920E-01 </x4><x5>0.95315057</x5></dataPoint>
+        <dataPoint><x4>0.40034288E-01 </x4><x5>0.95851007</x5></dataPoint>
+        <dataPoint><x4>0.40547624E-01 </x4><x5> 1.0301144</x5></dataPoint>
+        <dataPoint><x4>0.40684613E-01 </x4><x5>0.94491123</x5></dataPoint>
+        <dataPoint><x4>0.41562244E-01 </x4><x5>0.94909813</x5></dataPoint>
+        <dataPoint><x4>0.41636179E-01 </x4><x5>0.92997502</x5></dataPoint>
+        <dataPoint><x4>0.41756239E-01 </x4><x5> 1.0240112</x5></dataPoint>
+        <dataPoint><x4>0.42501624E-01 </x4><x5>0.99854409</x5></dataPoint>
+        <dataPoint><x4>0.42723242E-01 </x4><x5> 1.0272537</x5></dataPoint>
+        <dataPoint><x4>0.42834441E-01 </x4><x5>0.94324173</x5></dataPoint>
+        <dataPoint><x4>0.43969296E-01 </x4><x5>0.94721661</x5></dataPoint>
+        <dataPoint><x4>0.44170547E-01 </x4><x5> 1.0087109</x5></dataPoint>
+        <dataPoint><x4>0.45411407E-01 </x4><x5> 1.0053779</x5></dataPoint>
+        <dataPoint><x4>0.45544129E-01 </x4><x5>0.93505333</x5></dataPoint>
+        <dataPoint><x4>0.45885077E-01 </x4><x5> 1.0010901</x5></dataPoint>
+        <dataPoint><x4>0.46120305E-01 </x4><x5>0.97532142</x5></dataPoint>
+        <dataPoint><x4>0.56519448E-01 </x4><x5>0.98082675</x5></dataPoint>
+        <dataPoint><x4>0.65110928E-01 </x4><x5>0.93907081</x5></dataPoint>
+        <dataPoint><x4>0.65238289E-01 </x4><x5> 1.0103630</x5></dataPoint>
+        <dataPoint><x4>0.65376667E-01 </x4><x5> 1.0318951</x5></dataPoint>
+        <dataPoint><x4>0.66056791E-01 </x4><x5>0.93946518</x5></dataPoint>
+        <dataPoint><x4>0.67768875E-01 </x4><x5> 1.0323894</x5></dataPoint>
+        <dataPoint><x4>0.68266680E-01 </x4><x5>0.94334606</x5></dataPoint>
+        <dataPoint><x4>0.71884101E-01 </x4><x5>0.95342297</x5></dataPoint>
+        <dataPoint><x4>0.72109477E-01 </x4><x5> 1.0366982</x5></dataPoint>
+        <dataPoint><x4>0.72855047E-01 </x4><x5>0.95014360</x5></dataPoint>
+        <dataPoint><x4>0.74926716E-01 </x4><x5>0.94805542</x5></dataPoint>
+        <dataPoint><x4>0.75404244E-01 </x4><x5> 1.0259024</x5></dataPoint>
+        <dataPoint><x4>0.76714464E-01 </x4><x5>0.93968352</x5></dataPoint>
+        <dataPoint><x4>0.78024142E-01 </x4><x5> 1.0280818</x5></dataPoint>
+        <dataPoint><x4>0.78191744E-01 </x4><x5>0.94654128</x5></dataPoint>
+        <dataPoint><x4>0.80022177E-01 </x4><x5>0.94686839</x5></dataPoint>
+        <dataPoint><x4>0.81235124E-01 </x4><x5>0.92772352</x5></dataPoint>
+        <dataPoint><x4>0.81330202E-01 </x4><x5>0.98769048</x5></dataPoint>
+        <dataPoint><x4>0.81860837E-01 </x4><x5> 1.0057314</x5></dataPoint>
+        <dataPoint><x4>0.82198120E-01 </x4><x5>0.95441853</x5></dataPoint>
+        <dataPoint><x4>0.83312965E-01 </x4><x5>0.97257701</x5></dataPoint>
+        <dataPoint><x4>0.86928036E-01 </x4><x5>0.86579579</x5></dataPoint>
+        <dataPoint><x4>0.88906237E-01 </x4><x5>0.75506585</x5></dataPoint>
+        <dataPoint><x4>0.89017103E-01 </x4><x5>0.78732928</x5></dataPoint>
+        <dataPoint><x4>0.91379679E-01 </x4><x5>0.64201530</x5></dataPoint>
+        <dataPoint><x4>0.93568488E-01 </x4><x5>0.50193582</x5></dataPoint>
+        <dataPoint><x4>0.93811886E-01 </x4><x5>0.49826258</x5></dataPoint>
+        <dataPoint><x4>0.94252660E-01 </x4><x5>0.45755322</x5></dataPoint>
+        <dataPoint><x4>0.94992912E-01 </x4><x5>0.42071692</x5></dataPoint>
+        <dataPoint><x4>0.96466816E-01 </x4><x5>0.33001429</x5></dataPoint>
+        <dataPoint><x4>0.97361276E-01 </x4><x5>0.27537199</x5></dataPoint>
+        <dataPoint><x4>0.98059941E-01 </x4><x5>0.23067988</x5></dataPoint>
+        <dataPoint><x4>0.98661742E-01 </x4><x5>0.19298148</x5></dataPoint>
+        <dataPoint><x4>0.99110298E-01 </x4><x5>0.16618631</x5></dataPoint>
+        <dataPoint><x4>0.99908158E-01 </x4><x5>0.12657291</x5></dataPoint>
+        <dataPoint><x4>0.10056968     </x4><x5>0.11223317</x5></dataPoint>
+        <dataPoint><x4>0.10121011     </x4><x5>0.10830180</x5></dataPoint>
+        <dataPoint><x4>0.10411279     </x4><x5>0.11225871</x5></dataPoint>
+        <dataPoint><x4>0.11386470     </x4><x5>0.11613864</x5></dataPoint>
+        <dataPoint><x4>0.14201454     </x4><x5>0.12074338</x5></dataPoint>
+        <dataPoint><x4>0.20212678     </x4><x5>0.12561803</x5></dataPoint>
+        <dataPoint><x4>0.28207957     </x4><x5>0.12998158</x5></dataPoint>
+        <dataPoint><x4>0.38425851     </x4><x5>0.13455917</x5></dataPoint>
+        <dataPoint><x4>0.49917676     </x4><x5>0.13920116</x5></dataPoint>
+        <dataPoint><x4>0.49995000     </x4><x5>0.13877905</x5></dataPoint>
+    </dataGroup>
+    <dataGroup id="dg4" label="V-t history" dataPointLink="3">
+        <property name="time"    id="x4"   label="t"            sourcetype="calculated"  units="s"   />
+        <property name="volume"  id="x5"   label="V"            sourcetype="calculated"  units="cm3" />
+
+        <dataPoint><x4> 0.0000000    </x4><x5> 1.0000000 </x5></dataPoint>
+        <dataPoint><x4>0.86237613E-03</x4><x5>0.99022664 </x5></dataPoint>
+        <dataPoint><x4>0.95912928E-03</x4><x5> 1.0648123 </x5></dataPoint>
+        <dataPoint><x4>0.12877671E-02</x4><x5> 1.0717092 </x5></dataPoint>
+        <dataPoint><x4>0.14018015E-02</x4><x5> 1.0405911 </x5></dataPoint>
+        <dataPoint><x4>0.16494817E-02</x4><x5> 1.0556946 </x5></dataPoint>
+        <dataPoint><x4>0.18073210E-02</x4><x5>0.98698040 </x5></dataPoint>
+        <dataPoint><x4>0.20019283E-02</x4><x5>0.99155727 </x5></dataPoint>
+        <dataPoint><x4>0.20481543E-02</x4><x5> 1.0068546 </x5></dataPoint>
+        <dataPoint><x4>0.21063447E-02</x4><x5> 1.0532071 </x5></dataPoint>
+        <dataPoint><x4>0.24871077E-02</x4><x5> 1.0451419 </x5></dataPoint>
+        <dataPoint><x4>0.26517391E-02</x4><x5> 1.0751570 </x5></dataPoint>
+        <dataPoint><x4>0.27688914E-02</x4><x5> 1.0660967 </x5></dataPoint>
+        <dataPoint><x4>0.28842773E-02</x4><x5> 1.0031346 </x5></dataPoint>
+        <dataPoint><x4>0.34420475E-02</x4><x5>0.97104109 </x5></dataPoint>
+        <dataPoint><x4>0.37924172E-02</x4><x5> 1.0057492 </x5></dataPoint>
+        <dataPoint><x4>0.19901034E-01</x4><x5>0.99753675 </x5></dataPoint>
+        <dataPoint><x4>0.19962385E-01</x4><x5> 1.0385612 </x5></dataPoint>
+        <dataPoint><x4>0.20147550E-01</x4><x5> 1.0616390 </x5></dataPoint>
+        <dataPoint><x4>0.20359515E-01</x4><x5>0.97921774 </x5></dataPoint>
+        <dataPoint><x4>0.20623738E-01</x4><x5> 1.0558964 </x5></dataPoint>
+        <dataPoint><x4>0.20708119E-01</x4><x5> 1.0300631 </x5></dataPoint>
+        <dataPoint><x4>0.20842177E-01</x4><x5> 1.0579913 </x5></dataPoint>
+        <dataPoint><x4>0.20927400E-01</x4><x5> 1.0060959 </x5></dataPoint>
+        <dataPoint><x4>0.23279418E-01</x4><x5> 1.0614003 </x5></dataPoint>
+        <dataPoint><x4>0.23464859E-01</x4><x5>0.97304359 </x5></dataPoint>
+        <dataPoint><x4>0.23548038E-01</x4><x5>0.98075120 </x5></dataPoint>
+        <dataPoint><x4>0.23659619E-01</x4><x5>0.95466550 </x5></dataPoint>
+        <dataPoint><x4>0.23768916E-01</x4><x5> 1.0328118 </x5></dataPoint>
+        <dataPoint><x4>0.26039036E-01</x4><x5>0.96402731 </x5></dataPoint>
+        <dataPoint><x4>0.26103943E-01</x4><x5>0.97645403 </x5></dataPoint>
+        <dataPoint><x4>0.26246928E-01</x4><x5> 1.0608446 </x5></dataPoint>
+        <dataPoint><x4>0.26307648E-01</x4><x5> 1.0662347 </x5></dataPoint>
+        <dataPoint><x4>0.26449188E-01</x4><x5> 1.0250101 </x5></dataPoint>
+        <dataPoint><x4>0.26507754E-01</x4><x5>0.97739108 </x5></dataPoint>
+        <dataPoint><x4>0.26549670E-01</x4><x5>0.96628958 </x5></dataPoint>
+        <dataPoint><x4>0.26615284E-01</x4><x5> 1.0175205 </x5></dataPoint>
+        <dataPoint><x4>0.26926984E-01</x4><x5>0.97073292 </x5></dataPoint>
+        <dataPoint><x4>0.27665029E-01</x4><x5>0.99039300 </x5></dataPoint>
+        <dataPoint><x4>0.27813840E-01</x4><x5> 1.0593817 </x5></dataPoint>
+        <dataPoint><x4>0.27897624E-01</x4><x5> 1.0388525 </x5></dataPoint>
+        <dataPoint><x4>0.27955378E-01</x4><x5>0.99518362 </x5></dataPoint>
+        <dataPoint><x4>0.28153285E-01</x4><x5>0.97691623 </x5></dataPoint>
+        <dataPoint><x4>0.29490987E-01</x4><x5> 1.0722172 </x5></dataPoint>
+        <dataPoint><x4>0.29721139E-01</x4><x5>0.98054703 </x5></dataPoint>
+        <dataPoint><x4>0.29796179E-01</x4><x5>0.97534456 </x5></dataPoint>
+        <dataPoint><x4>0.30147752E-01</x4><x5> 1.0722895 </x5></dataPoint>
+        <dataPoint><x4>0.30241373E-01</x4><x5> 1.0296078 </x5></dataPoint>
+        <dataPoint><x4>0.30350395E-01</x4><x5> 1.0423212 </x5></dataPoint>
+        <dataPoint><x4>0.30457563E-01</x4><x5> 1.0067780 </x5></dataPoint>
+        <dataPoint><x4>0.81400799E-01</x4><x5>0.99418943 </x5></dataPoint>
+        <dataPoint><x4>0.81494602E-01</x4><x5> 1.0625147 </x5></dataPoint>
+        <dataPoint><x4>0.81650842E-01</x4><x5>0.96687758 </x5></dataPoint>
+        <dataPoint><x4>0.82740823E-01</x4><x5>0.98096328 </x5></dataPoint>
+        <dataPoint><x4>0.82801598E-01</x4><x5> 1.0148180 </x5></dataPoint>
+        <dataPoint><x4>0.82915731E-01</x4><x5> 1.0462096 </x5></dataPoint>
+        <dataPoint><x4>0.83409641E-01</x4><x5>0.93523876 </x5></dataPoint>
+        <dataPoint><x4>0.83509126E-01</x4><x5>0.94012413 </x5></dataPoint>
+        <dataPoint><x4>0.83891042E-01</x4><x5> 1.0261446 </x5></dataPoint>
+        <dataPoint><x4>0.83950182E-01</x4><x5> 1.0188666 </x5></dataPoint>
+        <dataPoint><x4>0.84065658E-01</x4><x5>0.92810333 </x5></dataPoint>
+        <dataPoint><x4>0.84610181E-01</x4><x5>0.93918780 </x5></dataPoint>
+        <dataPoint><x4>0.84892821E-01</x4><x5>0.90825451 </x5></dataPoint>
+        <dataPoint><x4>0.85064409E-01</x4><x5>0.98780335 </x5></dataPoint>
+        <dataPoint><x4>0.85302522E-01</x4><x5>0.95932591 </x5></dataPoint>
+        <dataPoint><x4>0.85364204E-01</x4><x5>0.91535797 </x5></dataPoint>
+        <dataPoint><x4>0.87656339E-01</x4><x5>0.83882552 </x5></dataPoint>
+        <dataPoint><x4>0.87756963E-01</x4><x5>0.88062122 </x5></dataPoint>
+        <dataPoint><x4>0.88924708E-01</x4><x5>0.75756343 </x5></dataPoint>
+        <dataPoint><x4>0.89099412E-01</x4><x5>0.76508729 </x5></dataPoint>
+        <dataPoint><x4>0.89199288E-01</x4><x5>0.79403375 </x5></dataPoint>
+        <dataPoint><x4>0.89705039E-01</x4><x5>0.76003253 </x5></dataPoint>
+        <dataPoint><x4>0.91212955E-01</x4><x5>0.66135517 </x5></dataPoint>
+        <dataPoint><x4>0.91389775E-01</x4><x5>0.62796596 </x5></dataPoint>
+        <dataPoint><x4>0.91558127E-01</x4><x5>0.61426318 </x5></dataPoint>
+        <dataPoint><x4>0.91670076E-01</x4><x5>0.62985080 </x5></dataPoint>
+        <dataPoint><x4>0.92494058E-01</x4><x5>0.56025327 </x5></dataPoint>
+        <dataPoint><x4>0.92649608E-01</x4><x5>0.56783185 </x5></dataPoint>
+        <dataPoint><x4>0.94267013E-01</x4><x5>0.46477514 </x5></dataPoint>
+        <dataPoint><x4>0.94508808E-01</x4><x5>0.43251238 </x5></dataPoint>
+        <dataPoint><x4>0.94756111E-01</x4><x5>0.42062151 </x5></dataPoint>
+        <dataPoint><x4>0.94842191E-01</x4><x5>0.42236876 </x5></dataPoint>
+        <dataPoint><x4>0.95762613E-01</x4><x5>0.35896268 </x5></dataPoint>
+        <dataPoint><x4>0.96406777E-01</x4><x5>0.31936458 </x5></dataPoint>
+        <dataPoint><x4>0.97299290E-01</x4><x5>0.26681728 </x5></dataPoint>
+        <dataPoint><x4>0.97910459E-01</x4><x5>0.22844724 </x5></dataPoint>
+        <dataPoint><x4>0.98410171E-01</x4><x5>0.19705100 </x5></dataPoint>
+        <dataPoint><x4>0.98860711E-01</x4><x5>0.16888062 </x5></dataPoint>
+        <dataPoint><x4>0.10005276    </x4><x5>0.11923703 </x5></dataPoint>
+        <dataPoint><x4>0.10047593    </x4><x5>0.11192928 </x5></dataPoint>
+        <dataPoint><x4>0.10124553    </x4><x5>0.10958523 </x5></dataPoint>
+        <dataPoint><x4>0.10463007    </x4><x5>0.11372210 </x5></dataPoint>
+        <dataPoint><x4>0.11781839    </x4><x5>0.11792285 </x5></dataPoint>
+        <dataPoint><x4>0.13379410    </x4><x5>0.12049912 </x5></dataPoint>
+        <dataPoint><x4>0.15935015    </x4><x5>0.12312798 </x5></dataPoint>
+        <dataPoint><x4>0.20042116    </x4><x5>0.12639856 </x5></dataPoint>
+        <dataPoint><x4>0.28443788    </x4><x5>0.13134017 </x5></dataPoint>
+        <dataPoint><x4>0.37787592    </x4><x5>0.13555908 </x5></dataPoint>
+        <dataPoint><x4>0.47031377    </x4><x5>0.13947720 </x5></dataPoint>
+        <dataPoint><x4>0.49933948    </x4><x5>0.14039324 </x5></dataPoint>
+        <dataPoint><x4>0.49995000    </x4><x5>0.14039761 </x5></dataPoint>
+    </dataGroup>
+    <dataGroup id="dg5" label="V-t history" dataPointLink="4">
+        <property name="time"    id="x4"   label="t"            sourcetype="calculated"  units="s"   />
+        <property name="volume"  id="x5"   label="V"            sourcetype="calculated"  units="cm3" />
+
+        <dataPoint><x4>  0.0000000    </x4><x5> 1.0000000</x5></dataPoint>
+        <dataPoint><x4> 0.19255387E-02</x4><x5> 1.0315274</x5></dataPoint>
+        <dataPoint><x4> 0.28586467E-02</x4><x5>0.98642209</x5></dataPoint>
+        <dataPoint><x4> 0.34544922E-02</x4><x5>0.98174926</x5></dataPoint>
+        <dataPoint><x4> 0.34973923E-02</x4><x5> 1.0236201</x5></dataPoint>
+        <dataPoint><x4> 0.17303605E-01</x4><x5> 1.0030046</x5></dataPoint>
+        <dataPoint><x4> 0.17353514E-01</x4><x5> 1.0606498</x5></dataPoint>
+        <dataPoint><x4> 0.17405736E-01</x4><x5> 1.0617739</x5></dataPoint>
+        <dataPoint><x4> 0.17499285E-01</x4><x5>0.98607359</x5></dataPoint>
+        <dataPoint><x4> 0.18070321E-01</x4><x5> 1.0649691</x5></dataPoint>
+        <dataPoint><x4> 0.18360868E-01</x4><x5>0.98706716</x5></dataPoint>
+        <dataPoint><x4> 0.20430430E-01</x4><x5>0.99252417</x5></dataPoint>
+        <dataPoint><x4> 0.20529768E-01</x4><x5> 1.0465217</x5></dataPoint>
+        <dataPoint><x4> 0.20813924E-01</x4><x5>0.95746460</x5></dataPoint>
+        <dataPoint><x4> 0.20950295E-01</x4><x5>0.98386761</x5></dataPoint>
+        <dataPoint><x4> 0.21017897E-01</x4><x5> 1.0335153</x5></dataPoint>
+        <dataPoint><x4> 0.26877315E-01</x4><x5>0.97332347</x5></dataPoint>
+        <dataPoint><x4> 0.27017518E-01</x4><x5> 1.0078347</x5></dataPoint>
+        <dataPoint><x4> 0.27447405E-01</x4><x5>0.97766259</x5></dataPoint>
+        <dataPoint><x4> 0.27767887E-01</x4><x5> 1.0024073</x5></dataPoint>
+        <dataPoint><x4> 0.27876739E-01</x4><x5> 1.0695354</x5></dataPoint>
+        <dataPoint><x4> 0.28146757E-01</x4><x5> 1.0389123</x5></dataPoint>
+        <dataPoint><x4> 0.28311713E-01</x4><x5>0.95270357</x5></dataPoint>
+        <dataPoint><x4> 0.28505518E-01</x4><x5> 1.0645108</x5></dataPoint>
+        <dataPoint><x4> 0.28766139E-01</x4><x5> 1.0632049</x5></dataPoint>
+        <dataPoint><x4> 0.30462683E-01</x4><x5>0.95742848</x5></dataPoint>
+        <dataPoint><x4> 0.30598641E-01</x4><x5>0.98431349</x5></dataPoint>
+        <dataPoint><x4> 0.30701407E-01</x4><x5> 1.0723030</x5></dataPoint>
+        <dataPoint><x4> 0.31592330E-01</x4><x5>0.97648468</x5></dataPoint>
+        <dataPoint><x4> 0.31771055E-01</x4><x5> 1.0520965</x5></dataPoint>
+        <dataPoint><x4> 0.32925150E-01</x4><x5> 1.0351326</x5></dataPoint>
+        <dataPoint><x4> 0.33069058E-01</x4><x5>0.98715533</x5></dataPoint>
+        <dataPoint><x4> 0.34534259E-01</x4><x5>0.98339873</x5></dataPoint>
+        <dataPoint><x4> 0.34644463E-01</x4><x5> 1.0114090</x5></dataPoint>
+        <dataPoint><x4> 0.34700661E-01</x4><x5> 1.0702213</x5></dataPoint>
+        <dataPoint><x4> 0.35056050E-01</x4><x5> 1.0297180</x5></dataPoint>
+        <dataPoint><x4> 0.35169952E-01</x4><x5>0.97693607</x5></dataPoint>
+        <dataPoint><x4> 0.36434277E-01</x4><x5>0.98791068</x5></dataPoint>
+        <dataPoint><x4> 0.36734540E-01</x4><x5> 1.0513237</x5></dataPoint>
+        <dataPoint><x4> 0.36855424E-01</x4><x5> 1.0257506</x5></dataPoint>
+        <dataPoint><x4> 0.36924927E-01</x4><x5>0.97944351</x5></dataPoint>
+        <dataPoint><x4> 0.37105442E-01</x4><x5> 1.0425980</x5></dataPoint>
+        <dataPoint><x4> 0.37629806E-01</x4><x5> 1.0629930</x5></dataPoint>
+        <dataPoint><x4> 0.37821065E-01</x4><x5> 1.0416724</x5></dataPoint>
+        <dataPoint><x4> 0.39955494E-01</x4><x5> 1.0663870</x5></dataPoint>
+        <dataPoint><x4> 0.40510293E-01</x4><x5> 1.0435902</x5></dataPoint>
+        <dataPoint><x4> 0.40604657E-01</x4><x5>0.97991118</x5></dataPoint>
+        <dataPoint><x4> 0.43789031E-01</x4><x5> 1.0069983</x5></dataPoint>
+        <dataPoint><x4> 0.55376261E-01</x4><x5>0.99958669</x5></dataPoint>
+        <dataPoint><x4> 0.55986780E-01</x4><x5>0.99965358</x5></dataPoint>
+        <dataPoint><x4> 0.56068768E-01</x4><x5> 1.0638595</x5></dataPoint>
+        <dataPoint><x4> 0.59350036E-01</x4><x5>0.99552304</x5></dataPoint>
+        <dataPoint><x4> 0.62093052E-01</x4><x5> 1.0053104</x5></dataPoint>
+        <dataPoint><x4> 0.64060659E-01</x4><x5> 1.0738310</x5></dataPoint>
+        <dataPoint><x4> 0.64166924E-01</x4><x5>0.99821661</x5></dataPoint>
+        <dataPoint><x4> 0.64213682E-01</x4><x5>0.98306421</x5></dataPoint>
+        <dataPoint><x4> 0.64943268E-01</x4><x5>0.99059846</x5></dataPoint>
+        <dataPoint><x4> 0.65062044E-01</x4><x5> 1.0547065</x5></dataPoint>
+        <dataPoint><x4> 0.65361631E-01</x4><x5> 1.0850880</x5></dataPoint>
+        <dataPoint><x4> 0.65798476E-01</x4><x5>0.97801648</x5></dataPoint>
+        <dataPoint><x4> 0.66120243E-01</x4><x5> 1.0740305</x5></dataPoint>
+        <dataPoint><x4> 0.66800576E-01</x4><x5> 1.0036111</x5></dataPoint>
+        <dataPoint><x4> 0.67320794E-01</x4><x5> 1.0967862</x5></dataPoint>
+        <dataPoint><x4> 0.68178447E-01</x4><x5>0.98609111</x5></dataPoint>
+        <dataPoint><x4> 0.72236543E-01</x4><x5> 1.0053713</x5></dataPoint>
+        <dataPoint><x4> 0.72422379E-01</x4><x5>0.97739965</x5></dataPoint>
+        <dataPoint><x4> 0.72689764E-01</x4><x5> 1.1134942</x5></dataPoint>
+        <dataPoint><x4> 0.72859413E-01</x4><x5> 1.0242366</x5></dataPoint>
+        <dataPoint><x4> 0.72908531E-01</x4><x5> 1.0395809</x5></dataPoint>
+        <dataPoint><x4> 0.79097113E-01</x4><x5>0.97592501</x5></dataPoint>
+        <dataPoint><x4> 0.79406732E-01</x4><x5> 1.0760134</x5></dataPoint>
+        <dataPoint><x4> 0.81932561E-01</x4><x5>0.96634436</x5></dataPoint>
+        <dataPoint><x4> 0.84352999E-01</x4><x5> 1.0129482</x5></dataPoint>
+        <dataPoint><x4> 0.84462089E-01</x4><x5>0.94616313</x5></dataPoint>
+        <dataPoint><x4> 0.86823314E-01</x4><x5>0.90084839</x5></dataPoint>
+        <dataPoint><x4> 0.87201064E-01</x4><x5>0.85647818</x5></dataPoint>
+        <dataPoint><x4> 0.87327011E-01</x4><x5>0.91183408</x5></dataPoint>
+        <dataPoint><x4> 0.87645605E-01</x4><x5>0.89017116</x5></dataPoint>
+        <dataPoint><x4> 0.88028016E-01</x4><x5>0.82121792</x5></dataPoint>
+        <dataPoint><x4> 0.88939866E-01</x4><x5>0.77947749</x5></dataPoint>
+        <dataPoint><x4> 0.89045690E-01</x4><x5>0.82123656</x5></dataPoint>
+        <dataPoint><x4> 0.90204065E-01</x4><x5>0.72526281</x5></dataPoint>
+        <dataPoint><x4> 0.90811227E-01</x4><x5>0.70515718</x5></dataPoint>
+        <dataPoint><x4> 0.93424095E-01</x4><x5>0.53297656</x5></dataPoint>
+        <dataPoint><x4> 0.95390617E-01</x4><x5>0.40068752</x5></dataPoint>
+        <dataPoint><x4> 0.96562104E-01</x4><x5>0.32358805</x5></dataPoint>
+        <dataPoint><x4> 0.97442528E-01</x4><x5>0.26764065</x5></dataPoint>
+        <dataPoint><x4> 0.98060734E-01</x4><x5>0.22695876</x5></dataPoint>
+        <dataPoint><x4> 0.98645700E-01</x4><x5>0.19228277</x5></dataPoint>
+        <dataPoint><x4> 0.99009207E-01</x4><x5>0.16772423</x5></dataPoint>
+        <dataPoint><x4> 0.99803266E-01</x4><x5>0.12859494</x5></dataPoint>
+        <dataPoint><x4> 0.10021925    </x4><x5>0.12027674</x5></dataPoint>
+        <dataPoint><x4> 0.10076582    </x4><x5>0.11283901</x5></dataPoint>
+        <dataPoint><x4> 0.10447830    </x4><x5>0.11710832</x5></dataPoint>
+        <dataPoint><x4> 0.11835225    </x4><x5>0.12137854</x5></dataPoint>
+        <dataPoint><x4> 0.13564045    </x4><x5>0.12401156</x5></dataPoint>
+        <dataPoint><x4> 0.18471235    </x4><x5>0.12841957</x5></dataPoint>
+        <dataPoint><x4> 0.26587774    </x4><x5>0.13293128</x5></dataPoint>
+        <dataPoint><x4> 0.36430581    </x4><x5>0.13736294</x5></dataPoint>
+        <dataPoint><x4> 0.49984142    </x4><x5>0.14241031</x5></dataPoint>
+        <dataPoint><x4> 0.49995000    </x4><x5>0.14284218</x5></dataPoint>
+    </dataGroup>
+    <dataGroup id="dg6" label="V-t history" dataPointLink="5">
+        <property name="time"    id="x4"   label="t"            sourcetype="calculated"  units="s"   />
+        <property name="volume"  id="x5"   label="V"            sourcetype="calculated"  units="cm3" />
+
+        <dataPoint><x4> 0.0000000    </x4><x5> 1.0000000</x5></dataPoint>
+        <dataPoint><x4>0.15913281E-03</x4><x5>0.99880844</x5></dataPoint>
+        <dataPoint><x4>0.20942731E-03</x4><x5> 1.0374046</x5></dataPoint>
+        <dataPoint><x4>0.16166964E-02</x4><x5> 1.0858888</x5></dataPoint>
+        <dataPoint><x4>0.36485172E-02</x4><x5>0.97366338</x5></dataPoint>
+        <dataPoint><x4>0.38005557E-02</x4><x5> 1.0847661</x5></dataPoint>
+        <dataPoint><x4>0.40217456E-02</x4><x5> 1.0842822</x5></dataPoint>
+        <dataPoint><x4>0.41947621E-02</x4><x5> 1.0039173</x5></dataPoint>
+        <dataPoint><x4>0.49527134E-02</x4><x5>0.98914475</x5></dataPoint>
+        <dataPoint><x4>0.50684477E-02</x4><x5> 1.0109231</x5></dataPoint>
+        <dataPoint><x4>0.51503259E-02</x4><x5> 1.0783096</x5></dataPoint>
+        <dataPoint><x4>0.61492820E-02</x4><x5> 1.0584052</x5></dataPoint>
+        <dataPoint><x4>0.62649002E-02</x4><x5> 1.0010872</x5></dataPoint>
+        <dataPoint><x4>0.74581998E-02</x4><x5>0.99478155</x5></dataPoint>
+        <dataPoint><x4>0.81636943E-02</x4><x5> 1.0916891</x5></dataPoint>
+        <dataPoint><x4>0.83884376E-02</x4><x5> 1.0184145</x5></dataPoint>
+        <dataPoint><x4>0.21188124E-01</x4><x5> 1.0178111</x5></dataPoint>
+        <dataPoint><x4>0.25479611E-01</x4><x5> 1.0630511</x5></dataPoint>
+        <dataPoint><x4>0.26121789E-01</x4><x5> 1.0612238</x5></dataPoint>
+        <dataPoint><x4>0.26210877E-01</x4><x5> 1.0004637</x5></dataPoint>
+        <dataPoint><x4>0.27566700E-01</x4><x5> 1.0024369</x5></dataPoint>
+        <dataPoint><x4>0.27793912E-01</x4><x5> 1.1195963</x5></dataPoint>
+        <dataPoint><x4>0.27914488E-01</x4><x5> 1.0613319</x5></dataPoint>
+        <dataPoint><x4>0.34262047E-01</x4><x5> 1.0026766</x5></dataPoint>
+        <dataPoint><x4>0.37757934E-01</x4><x5> 1.0251012</x5></dataPoint>
+        <dataPoint><x4>0.37821434E-01</x4><x5> 1.0640384</x5></dataPoint>
+        <dataPoint><x4>0.38191867E-01</x4><x5> 1.0607898</x5></dataPoint>
+        <dataPoint><x4>0.38391098E-01</x4><x5>0.98076054</x5></dataPoint>
+        <dataPoint><x4>0.38541824E-01</x4><x5>0.99950599</x5></dataPoint>
+        <dataPoint><x4>0.39754015E-01</x4><x5>0.98590142</x5></dataPoint>
+        <dataPoint><x4>0.39853786E-01</x4><x5> 1.0628969</x5></dataPoint>
+        <dataPoint><x4>0.39945836E-01</x4><x5> 1.0867974</x5></dataPoint>
+        <dataPoint><x4>0.41120749E-01</x4><x5>0.99784985</x5></dataPoint>
+        <dataPoint><x4>0.41771038E-01</x4><x5> 1.0107885</x5></dataPoint>
+        <dataPoint><x4>0.41914173E-01</x4><x5> 1.0815083</x5></dataPoint>
+        <dataPoint><x4>0.42855228E-01</x4><x5>0.97227904</x5></dataPoint>
+        <dataPoint><x4>0.42913575E-01</x4><x5>0.99494356</x5></dataPoint>
+        <dataPoint><x4>0.43319599E-01</x4><x5> 1.0162687</x5></dataPoint>
+        <dataPoint><x4>0.44012427E-01</x4><x5> 1.0126675</x5></dataPoint>
+        <dataPoint><x4>0.44061581E-01</x4><x5> 1.0462472</x5></dataPoint>
+        <dataPoint><x4>0.52487103E-01</x4><x5> 1.0200284</x5></dataPoint>
+        <dataPoint><x4>0.52584643E-01</x4><x5> 1.0805041</x5></dataPoint>
+        <dataPoint><x4>0.52697350E-01</x4><x5> 1.0069196</x5></dataPoint>
+        <dataPoint><x4>0.54293039E-01</x4><x5>0.99567679</x5></dataPoint>
+        <dataPoint><x4>0.55741599E-01</x4><x5> 1.0319593</x5></dataPoint>
+        <dataPoint><x4>0.56050312E-01</x4><x5>0.99384746</x5></dataPoint>
+        <dataPoint><x4>0.56420870E-01</x4><x5> 1.0768579</x5></dataPoint>
+        <dataPoint><x4>0.56831721E-01</x4><x5> 1.0018330</x5></dataPoint>
+        <dataPoint><x4>0.58162099E-01</x4><x5> 1.0171204</x5></dataPoint>
+        <dataPoint><x4>0.58261707E-01</x4><x5> 1.0876702</x5></dataPoint>
+        <dataPoint><x4>0.58754937E-01</x4><x5> 1.0151063</x5></dataPoint>
+        <dataPoint><x4>0.60828087E-01</x4><x5>0.98404246</x5></dataPoint>
+        <dataPoint><x4>0.62536047E-01</x4><x5> 1.0765897</x5></dataPoint>
+        <dataPoint><x4>0.62615058E-01</x4><x5> 1.0276034</x5></dataPoint>
+        <dataPoint><x4>0.65391549E-01</x4><x5> 1.0019580</x5></dataPoint>
+        <dataPoint><x4>0.67082518E-01</x4><x5> 1.0059078</x5></dataPoint>
+        <dataPoint><x4>0.67254890E-01</x4><x5> 1.0946521</x5></dataPoint>
+        <dataPoint><x4>0.67356296E-01</x4><x5> 1.0585160</x5></dataPoint>
+        <dataPoint><x4>0.69206965E-01</x4><x5> 1.0605636</x5></dataPoint>
+        <dataPoint><x4>0.69296195E-01</x4><x5>0.99471204</x5></dataPoint>
+        <dataPoint><x4>0.70194176E-01</x4><x5> 1.0038718</x5></dataPoint>
+        <dataPoint><x4>0.70276110E-01</x4><x5> 1.0443868</x5></dataPoint>
+        <dataPoint><x4>0.71277168E-01</x4><x5>0.96525589</x5></dataPoint>
+        <dataPoint><x4>0.71953417E-01</x4><x5> 1.0919415</x5></dataPoint>
+        <dataPoint><x4>0.72262455E-01</x4><x5> 1.0131895</x5></dataPoint>
+        <dataPoint><x4>0.77857841E-01</x4><x5> 1.0060672</x5></dataPoint>
+        <dataPoint><x4>0.78090766E-01</x4><x5> 1.0782299</x5></dataPoint>
+        <dataPoint><x4>0.78558758E-01</x4><x5> 1.0416230</x5></dataPoint>
+        <dataPoint><x4>0.78658940E-01</x4><x5>0.98143964</x5></dataPoint>
+        <dataPoint><x4>0.79701242E-01</x4><x5> 1.0048420</x5></dataPoint>
+        <dataPoint><x4>0.79811075E-01</x4><x5> 1.0801948</x5></dataPoint>
+        <dataPoint><x4>0.82306727E-01</x4><x5>0.97836018</x5></dataPoint>
+        <dataPoint><x4>0.82918834E-01</x4><x5>0.99379524</x5></dataPoint>
+        <dataPoint><x4>0.84081391E-01</x4><x5>0.95264943</x5></dataPoint>
+        <dataPoint><x4>0.84636239E-01</x4><x5> 1.0193882</x5></dataPoint>
+        <dataPoint><x4>0.85596406E-01</x4><x5>0.90697030</x5></dataPoint>
+        <dataPoint><x4>0.86332505E-01</x4><x5>0.94145586</x5></dataPoint>
+        <dataPoint><x4>0.86916529E-01</x4><x5>0.85529586</x5></dataPoint>
+        <dataPoint><x4>0.87259466E-01</x4><x5>0.87951343</x5></dataPoint>
+        <dataPoint><x4>0.88537437E-01</x4><x5>0.78579415</x5></dataPoint>
+        <dataPoint><x4>0.88707075E-01</x4><x5>0.85156649</x5></dataPoint>
+        <dataPoint><x4>0.88965910E-01</x4><x5>0.77657906</x5></dataPoint>
+        <dataPoint><x4>0.91243138E-01</x4><x5>0.64788753</x5></dataPoint>
+        <dataPoint><x4>0.92853008E-01</x4><x5>0.54116572</x5></dataPoint>
+        <dataPoint><x4>0.92911539E-01</x4><x5>0.54238387</x5></dataPoint>
+        <dataPoint><x4>0.94863998E-01</x4><x5>0.41880575</x5></dataPoint>
+        <dataPoint><x4>0.96121949E-01</x4><x5>0.33520256</x5></dataPoint>
+        <dataPoint><x4>0.96868599E-01</x4><x5>0.28694760</x5></dataPoint>
+        <dataPoint><x4>0.97469366E-01</x4><x5>0.24956561</x5></dataPoint>
+        <dataPoint><x4>0.98111196E-01</x4><x5>0.20879856</x5></dataPoint>
+        <dataPoint><x4>0.99110762E-01</x4><x5>0.15366529</x5></dataPoint>
+        <dataPoint><x4>0.10010337    </x4><x5>0.11873192</x5></dataPoint>
+        <dataPoint><x4>0.10123069    </x4><x5>0.11121997</x5></dataPoint>
+        <dataPoint><x4>0.10360079    </x4><x5>0.11456741</x5></dataPoint>
+        <dataPoint><x4>0.11287085    </x4><x5>0.11821864</x5></dataPoint>
+        <dataPoint><x4>0.13382983    </x4><x5>0.12213707</x5></dataPoint>
+        <dataPoint><x4>0.18686644    </x4><x5>0.12695308</x5></dataPoint>
+        <dataPoint><x4>0.25986391    </x4><x5>0.13117361</x5></dataPoint>
+        <dataPoint><x4>0.36136475    </x4><x5>0.13596737</x5></dataPoint>
+        <dataPoint><x4>0.49974366    </x4><x5>0.14141101</x5></dataPoint>
+        <dataPoint><x4>0.49995000    </x4><x5>0.14136645</x5></dataPoint>
+    </dataGroup>
+    <dataGroup id="dg7" label="V-t history" dataPointLink="6">
+        <property name="time"    id="x4"   label="t"            sourcetype="calculated"  units="s"   />
+        <property name="volume"  id="x5"   label="V"            sourcetype="calculated"  units="cm3" />
+
+        <dataPoint><x4> 0.0000000    </x4><x5> 1.0000000</x5></dataPoint>
+        <dataPoint><x4>0.19160236E-03</x4><x5> 1.0354334</x5></dataPoint>
+        <dataPoint><x4>0.28596664E-03</x4><x5>0.98340560</x5></dataPoint>
+        <dataPoint><x4>0.60960411E-03</x4><x5> 1.0107034</x5></dataPoint>
+        <dataPoint><x4>0.71102262E-03</x4><x5> 1.0713927</x5></dataPoint>
+        <dataPoint><x4>0.12930606E-02</x4><x5> 1.0698252</x5></dataPoint>
+        <dataPoint><x4>0.14011016E-02</x4><x5> 1.1260463</x5></dataPoint>
+        <dataPoint><x4>0.15742865E-02</x4><x5> 1.0578092</x5></dataPoint>
+        <dataPoint><x4>0.17178535E-02</x4><x5> 1.0732182</x5></dataPoint>
+        <dataPoint><x4>0.18102052E-02</x4><x5> 1.0123241</x5></dataPoint>
+        <dataPoint><x4>0.24921335E-02</x4><x5> 1.0045131</x5></dataPoint>
+        <dataPoint><x4>0.25821810E-02</x4><x5> 1.0629334</x5></dataPoint>
+        <dataPoint><x4>0.34699168E-02</x4><x5> 1.0602576</x5></dataPoint>
+        <dataPoint><x4>0.36631024E-02</x4><x5> 1.0023914</x5></dataPoint>
+        <dataPoint><x4>0.54674217E-02</x4><x5>0.99452598</x5></dataPoint>
+        <dataPoint><x4>0.56277622E-02</x4><x5> 1.0773567</x5></dataPoint>
+        <dataPoint><x4>0.62201403E-02</x4><x5> 1.0647839</x5></dataPoint>
+        <dataPoint><x4>0.63975700E-02</x4><x5>0.99956121</x5></dataPoint>
+        <dataPoint><x4>0.74884393E-02</x4><x5> 1.0924918</x5></dataPoint>
+        <dataPoint><x4>0.76806814E-02</x4><x5> 1.0069760</x5></dataPoint>
+        <dataPoint><x4>0.79217952E-02</x4><x5>0.98826792</x5></dataPoint>
+        <dataPoint><x4>0.81790861E-02</x4><x5> 1.0812098</x5></dataPoint>
+        <dataPoint><x4>0.82459102E-02</x4><x5> 1.0286353</x5></dataPoint>
+        <dataPoint><x4>0.10352629E-01</x4><x5> 1.0091763</x5></dataPoint>
+        <dataPoint><x4>0.10414943E-01</x4><x5> 1.0414029</x5></dataPoint>
+        <dataPoint><x4>0.15875740E-01</x4><x5> 1.0391348</x5></dataPoint>
+        <dataPoint><x4>0.16030462E-01</x4><x5> 1.0046038</x5></dataPoint>
+        <dataPoint><x4>0.16152637E-01</x4><x5> 1.0917675</x5></dataPoint>
+        <dataPoint><x4>0.16352723E-01</x4><x5> 1.1079282</x5></dataPoint>
+        <dataPoint><x4>0.16634104E-01</x4><x5> 1.0157539</x5></dataPoint>
+        <dataPoint><x4>0.17724739E-01</x4><x5> 1.0832485</x5></dataPoint>
+        <dataPoint><x4>0.18070877E-01</x4><x5> 1.0600369</x5></dataPoint>
+        <dataPoint><x4>0.18160608E-01</x4><x5> 1.0016833</x5></dataPoint>
+        <dataPoint><x4>0.18641956E-01</x4><x5>0.98691648</x5></dataPoint>
+        <dataPoint><x4>0.18758342E-01</x4><x5> 1.0560756</x5></dataPoint>
+        <dataPoint><x4>0.19178041E-01</x4><x5> 1.0539847</x5></dataPoint>
+        <dataPoint><x4>0.19312477E-01</x4><x5>0.97828990</x5></dataPoint>
+        <dataPoint><x4>0.20378827E-01</x4><x5> 1.0187830</x5></dataPoint>
+        <dataPoint><x4>0.20509730E-01</x4><x5> 1.0893091</x5></dataPoint>
+        <dataPoint><x4>0.20864996E-01</x4><x5> 1.0032302</x5></dataPoint>
+        <dataPoint><x4>0.23890937E-01</x4><x5> 1.0052297</x5></dataPoint>
+        <dataPoint><x4>0.24004639E-01</x4><x5> 1.0980408</x5></dataPoint>
+        <dataPoint><x4>0.24322947E-01</x4><x5>0.99876469</x5></dataPoint>
+        <dataPoint><x4>0.24982641E-01</x4><x5> 1.0207782</x5></dataPoint>
+        <dataPoint><x4>0.25161499E-01</x4><x5> 1.0864845</x5></dataPoint>
+        <dataPoint><x4>0.25406069E-01</x4><x5> 1.0770890</x5></dataPoint>
+        <dataPoint><x4>0.25514331E-01</x4><x5>0.97111564</x5></dataPoint>
+        <dataPoint><x4>0.25633389E-01</x4><x5>0.99394373</x5></dataPoint>
+        <dataPoint><x4>0.27514922E-01</x4><x5> 1.0022466</x5></dataPoint>
+        <dataPoint><x4>0.27606099E-01</x4><x5> 1.0624809</x5></dataPoint>
+        <dataPoint><x4>0.30455043E-01</x4><x5> 1.0086781</x5></dataPoint>
+        <dataPoint><x4>0.30615516E-01</x4><x5> 1.0938713</x5></dataPoint>
+        <dataPoint><x4>0.30919279E-01</x4><x5> 1.0626351</x5></dataPoint>
+        <dataPoint><x4>0.31195391E-01</x4><x5> 1.0893399</x5></dataPoint>
+        <dataPoint><x4>0.31285379E-01</x4><x5> 1.0186485</x5></dataPoint>
+        <dataPoint><x4>0.31531376E-01</x4><x5> 1.0919285</x5></dataPoint>
+        <dataPoint><x4>0.32044049E-01</x4><x5> 1.0689256</x5></dataPoint>
+        <dataPoint><x4>0.32209671E-01</x4><x5>0.98731640</x5></dataPoint>
+        <dataPoint><x4>0.32536206E-01</x4><x5> 1.0156684</x5></dataPoint>
+        <dataPoint><x4>0.32682674E-01</x4><x5> 1.0783803</x5></dataPoint>
+        <dataPoint><x4>0.32761335E-01</x4><x5> 1.0176903</x5></dataPoint>
+        <dataPoint><x4>0.34438860E-01</x4><x5>0.99890195</x5></dataPoint>
+        <dataPoint><x4>0.35601808E-01</x4><x5> 1.0482806</x5></dataPoint>
+        <dataPoint><x4>0.35692007E-01</x4><x5> 1.0029856</x5></dataPoint>
+        <dataPoint><x4>0.37025274E-01</x4><x5> 1.0027978</x5></dataPoint>
+        <dataPoint><x4>0.39383040E-01</x4><x5> 1.0329295</x5></dataPoint>
+        <dataPoint><x4>0.76183158E-01</x4><x5> 1.0234019</x5></dataPoint>
+        <dataPoint><x4>0.76629611E-01</x4><x5>0.99154156</x5></dataPoint>
+        <dataPoint><x4>0.80240924E-01</x4><x5> 1.0377689</x5></dataPoint>
+        <dataPoint><x4>0.80315291E-01</x4><x5> 1.0776479</x5></dataPoint>
+        <dataPoint><x4>0.80730150E-01</x4><x5> 1.0477373</x5></dataPoint>
+        <dataPoint><x4>0.80806040E-01</x4><x5>0.96143059</x5></dataPoint>
+        <dataPoint><x4>0.80944480E-01</x4><x5>0.99729270</x5></dataPoint>
+        <dataPoint><x4>0.81223694E-01</x4><x5> 1.0223897</x5></dataPoint>
+        <dataPoint><x4>0.85778298E-01</x4><x5>0.97480436</x5></dataPoint>
+        <dataPoint><x4>0.85901786E-01</x4><x5>0.90974280</x5></dataPoint>
+        <dataPoint><x4>0.87267204E-01</x4><x5>0.89414705</x5></dataPoint>
+        <dataPoint><x4>0.89055167E-01</x4><x5>0.79919413</x5></dataPoint>
+        <dataPoint><x4>0.91060287E-01</x4><x5>0.70968356</x5></dataPoint>
+        <dataPoint><x4>0.91674179E-01</x4><x5>0.64376543</x5></dataPoint>
+        <dataPoint><x4>0.92199801E-01</x4><x5>0.60974303</x5></dataPoint>
+        <dataPoint><x4>0.92325593E-01</x4><x5>0.62435657</x5></dataPoint>
+        <dataPoint><x4>0.94261883E-01</x4><x5>0.48706777</x5></dataPoint>
+        <dataPoint><x4>0.95100047E-01</x4><x5>0.43816855</x5></dataPoint>
+        <dataPoint><x4>0.96248298E-01</x4><x5>0.36739033</x5></dataPoint>
+        <dataPoint><x4>0.97221140E-01</x4><x5>0.30358895</x5></dataPoint>
+        <dataPoint><x4>0.97669681E-01</x4><x5>0.27568004</x5></dataPoint>
+        <dataPoint><x4>0.98347326E-01</x4><x5>0.23545255</x5></dataPoint>
+        <dataPoint><x4>0.98912575E-01</x4><x5>0.20065646</x5></dataPoint>
+        <dataPoint><x4>0.99464225E-01</x4><x5>0.16617649</x5></dataPoint>
+        <dataPoint><x4>0.10026435    </x4><x5>0.12753195</x5></dataPoint>
+        <dataPoint><x4>0.10099540    </x4><x5>0.11413058</x5></dataPoint>
+        <dataPoint><x4>0.10142278    </x4><x5>0.11199781</x5></dataPoint>
+        <dataPoint><x4>0.10442877    </x4><x5>0.11559812</x5></dataPoint>
+        <dataPoint><x4>0.11435784    </x4><x5>0.11897038</x5></dataPoint>
+        <dataPoint><x4>0.14008865    </x4><x5>0.12289840</x5></dataPoint>
+        <dataPoint><x4>0.19910289    </x4><x5>0.12794504</x5></dataPoint>
+        <dataPoint><x4>0.30053740    </x4><x5>0.13351340</x5></dataPoint>
+        <dataPoint><x4>0.42172612    </x4><x5>0.13860732</x5></dataPoint>
+        <dataPoint><x4>0.49810132    </x4><x5>0.14128942</x5></dataPoint>
+        <dataPoint><x4>0.49995000    </x4><x5>0.14085398</x5></dataPoint>
+    </dataGroup>
+</experiment>

@@ -1,0 +1,26 @@
+# Concept test: checkpoints + isomer lumping. Zero-RK only, 8 synthetic points (xml_synth/pent).
+name: lump_concept
+mech_file: mechanisms/C3Mech401_nC5OH_s718_A_cantera.inp
+tran_file: mechanisms/C3MechV4.0.1_nC5OH_extended.TRAN
+solver: ZRK
+threads: 2
+job_time_limit: 60
+method: DRGEP
+target_species: [NC5H11OH, O2, OH, HO2, H2O2, CO]
+keep_species: [N2, AR, HE, H2O]
+keep_rule: {min_carbon: 5, max_carbon: 5, min_oxygen: 1, regex: "", follow_dependencies: false}
+selective: {enabled: true, core_sources: [NC5H11OH], core_eps: auto, max_evaluations: 6,
+            error_share: 0.5, protect_core_reactions: true, core_as_sources: false}
+error: {metric: relative, floor: 0.02}
+tolerance: 0.1
+targets:
+  - {xml: xml_synth/pent/synth_x10010002, points: "2,6"}
+  - {xml: xml_synth/pent/synth_x40010007, points: "2,4"}
+  - {xml: xml_synth/pent/synth_x00010003, points: "3,6", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010006, points: "5,10", metric: log, tolerance: 0.15}
+eps_start: 0.01
+max_evaluations: 10
+sampling: {dT: 15, log_time_points: 25, max_points: 80}
+reaction_pruning: {enabled: true, max_evaluations: 6}
+lumping: {enabled: true, max_evaluations: 7, thermo_tolerance: 3.0, min_carbon: 2}
+workdir: rapod

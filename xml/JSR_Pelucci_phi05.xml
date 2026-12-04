@@ -1,0 +1,168 @@
+<experiment>
+    <fileAuthor>Chemical Kinetics Laboratory, Institute of Chemistry, ELTE, Budapest, Hungary</fileAuthor>
+    <fileDOI>TODO</fileDOI>
+    <fileVersion>
+        <major>2</major>
+        <minor>1</minor>
+    </fileVersion>
+    <ReSpecThVersion>
+        <major>2</major>
+        <minor>3</minor>
+    </ReSpecThVersion>
+    <bibliographyLink>
+        <description>TODO</description>
+        <referenceDOI>TODO</referenceDOI>
+        <location>TODO</location>
+        <figure>TODO</figure>
+        <details>
+            <author>TODO</author>
+            <journal>TODO</journal>
+            <number>TODO</number>
+            <pages>TODO</pages>
+            <title>TODO</title>
+            <volume>TODO</volume>
+            <year>TODO</year>
+        </details>
+    </bibliographyLink>
+    <experimentType>jet stirred reactor measurement</experimentType>
+    <apparatus>
+        <kind>stirred reactor</kind>
+    </apparatus>
+    <commonProperties>
+        <property name="volume"                        label="V"    sourcetype="reported"    units="cm3"           ><value>90</value></property>
+        <property name="pressure"                      label="P"    sourcetype="reported"    units="atm"           ><value>1.006</value></property>
+        <property name="residence time"                label="tau"  sourcetype="reported"    units="ms"            ><value>2000</value></property>
+        <property name="initial composition"           sourcetype="calculated" >
+            <component><speciesLink preferredKey="NC5H11OH" /><amount units="mole fraction" >0.005</amount></component>
+            <component><speciesLink preferredKey="O2"       /><amount units="mole fraction" >0.076</amount></component>
+            <component><speciesLink preferredKey="N2"       /><amount units="mole fraction" >0.919</amount></component>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="C2H2"     />
+            <value>9.25E-07</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="C2H4"     />
+            <value>1.34E-04</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="C3H6"     />
+            <value>2.03E-05</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="C4H6"     />
+            <value>1.71E-06</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="C4H8-1"   />
+            <value>1.07E-05</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="C5H10-1"  />
+            <value>6.42E-06</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="CH2O"     />
+            <value>4.47E-05</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="CH3CHO"   />
+            <value>1.25E-05</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="CH4"      />
+            <value>2.55E-05</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="CO"       />
+            <value>7.59E-04</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="CO2"      />
+            <value>1.31E-03</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="NC5H11OH" />
+            <value>2.70E-04</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="O2"       />
+            <value>3.95E-03</value>
+        </property>
+        <property name="evaluated standard deviation"  sourcetype="reported"    units="mole fraction"  reference="composition"  kind="absolute"  bound="plusminus"  method="reported uncertainty" >
+            <speciesLink preferredKey="PC4H9CHO" />
+            <value>1.76E-05</value>
+        </property>
+    </commonProperties>
+    <dataGroup id="dg1">
+        <property name="temperature"  id="x1"   label="T"  sourcetype="digitized"  units="K"             />
+        <property name="composition"  id="x2"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="O2"       />
+        </property>
+        <property name="composition"  id="x3"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="CO"       />
+        </property>
+        <property name="composition"  id="x4"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="CH4"      />
+        </property>
+        <property name="composition"  id="x5"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="CO2"      />
+        </property>
+        <property name="composition"  id="x6"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="C2H2"     />
+        </property>
+        <property name="composition"  id="x7"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="C2H4"     />
+        </property>
+        <property name="composition"  id="x8"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="C3H6"     />
+        </property>
+        <property name="composition"  id="x9"   sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="CH3CHO"   />
+        </property>
+        <property name="composition"  id="x10"  sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="CH2O"     />
+        </property>
+        <property name="composition"  id="x11"  sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="C4H8-1"   />
+        </property>
+        <property name="composition"  id="x12"  sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="C4H6"     />
+        </property>
+        <property name="composition"  id="x13"  sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="C5H10-1"  />
+        </property>
+        <property name="composition"  id="x14"  sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="NC5H11OH" />
+        </property>
+        <property name="composition"  id="x15"  sourcetype="digitized"  units="mole fraction" >
+            <speciesLink preferredKey="PC4H9CHO" />
+        </property>
+
+        <dataPoint><x1>500</x1><x2>0.076961252</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.005142341</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>525</x1><x2>0.079020593</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.005395342</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>550</x1><x2>0.076034443</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.005029896</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>575</x1><x2>0.076352569</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.005134309</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>600</x1><x2>0.075701470</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.004825086</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>625</x1><x2>0.076259252</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.004897372</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>650</x1><x2>0.076925198</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.004710633</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>675</x1><x2>0.075917796</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.004957610</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>700</x1><x2>0.075336684</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000000000</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.004907412</x14><x15>6.93925E-06</x15></dataPoint>
+        <dataPoint><x1>725</x1><x2>0.077219995</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>9.20772E-07</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.005080095</x14><x15>1.01610E-05</x15></dataPoint>
+        <dataPoint><x1>750</x1><x2>0.074337766</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>3.97814E-06</x7><x8>2.87170E-06</x8><x9>4.63372E-06</x9><x10>0.000000000</x10><x11>2.09041E-06</x11><x12>0.000000000</x12><x13>2.67134E-06</x13><x14>0.004969658</x14><x15>2.15612E-05</x15></dataPoint>
+        <dataPoint><x1>775</x1><x2>0.077196666</x2><x3>0.000000000</x3><x4>1.63497E-06</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>2.63256E-05</x7><x8>1.11793E-05</x8><x9>1.79978E-05</x9><x10>0.000000000</x10><x11>9.46370E-06</x11><x12>0.000000000</x12><x13>1.35671E-05</x13><x14>0.004943555</x14><x15>7.63317E-05</x15></dataPoint>
+        <dataPoint><x1>800</x1><x2>0.076530720</x2><x3>0.000613026</x3><x4>3.24263E-05</x4><x5>0.000000000</x5><x6>0.000000000</x6><x7>0.000416735</x7><x8>0.000144145</x8><x9>0.000126967</x9><x10>0.000125781</x10><x11>0.000102312</x11><x12>8.74126E-06</x12><x13>8.28841E-05</x13><x14>0.003682567</x14><x15>0.000349441</x15></dataPoint>
+        <dataPoint><x1>825</x1><x2>0.071979597</x2><x3>0.003723787</x3><x4>0.000199414</x4><x5>0.000195304</x5><x6>1.50923E-06</x6><x7>0.001694359</x7><x8>0.000406481</x8><x9>0.000249749</x9><x10>0.000502846</x10><x11>0.000214170</x11><x12>3.41835E-05</x12><x13>0.000128363</x13><x14>0.001874414</x14><x15>0.000352167</x15></dataPoint>
+        <dataPoint><x1>850</x1><x2>0.067332188</x2><x3>0.008230432</x3><x4>0.000410030</x4><x5>0.000689651</x5><x6>6.57345E-06</x6><x7>0.002657273</x7><x8>0.000346254</x8><x9>0.000203706</x9><x10>0.000397839</x10><x11>0.000140195</x11><x12>3.19063E-05</x12><x13>7.34377E-05</x13><x14>0.000909598</x14><x15>0.000208177</x15></dataPoint>
+        <dataPoint><x1>875</x1><x2>0.063305974</x2><x3>0.011415059</x3><x4>0.000510828</x4><x5>0.001464195</x5><x6>1.08792E-05</x6><x7>0.002685979</x7><x8>0.000304351</x8><x9>0.000185568</x9><x10>0.000411546</x10><x11>0.000104954</x11><x12>2.90207E-05</x12><x13>5.39404E-05</x13><x14>0.000525278</x14><x15>0.000124659</x15></dataPoint>
+        <dataPoint><x1>900</x1><x2>0.061794660</x2><x3>0.013064050</x3><x4>0.000502792</x4><x5>0.002784623</x5><x6>1.47730E-05</x6><x7>0.002233362</x7><x8>0.000192690</x8><x9>0.000140920</x9><x10>0.000280070</x10><x11>5.91900E-05</x11><x12>1.86810E-05</x12><x13>3.18851E-05</x13><x14>0.000315046</x14><x15>5.97271E-05</x15></dataPoint>
+        <dataPoint><x1>925</x1><x2>0.057259655</x2><x3>0.015188977</x3><x4>0.000491203</x4><x5>0.004566541</x5><x6>1.48833E-05</x6><x7>0.001705987</x7><x8>0.000128460</x8><x9>0.000103583</x9><x10>0.000000000</x10><x11>3.98128E-05</x11><x12>1.46663E-05</x12><x13>2.19325E-05</x13><x14>0.000247780</x14><x15>4.06441E-05</x15></dataPoint>
+        <dataPoint><x1>950</x1><x2>0.050544845</x2><x3>0.013665823</x3><x4>0.000318372</x4><x5>0.007762452</x5><x6>1.85027E-05</x6><x7>0.000854623</x7><x8>5.90729E-05</x8><x9>5.44146E-05</x9><x10>0.000131085</x10><x11>1.95949E-05</x11><x12>6.12262E-06</x12><x13>1.35805E-05</x13><x14>0.000107626</x14><x15>2.03221E-05</x15></dataPoint>
+        <dataPoint><x1>975</x1><x2>0.047949990</x2><x3>0.011201031</x3><x4>0.000174718</x4><x5>0.013327695</x5><x6>1.26537E-05</x6><x7>0.000403103</x7><x8>3.71215E-05</x8><x9>3.26865E-05</x9><x10>0.000000000</x10><x11>1.67451E-05</x11><x12>5.73985E-06</x12><x13>1.02726E-05</x13><x14>8.97550E-05</x14><x15>1.51176E-05</x15></dataPoint>
+        <dataPoint><x1>1000</x1><x2>0.044050391</x2><x3>0.007376778</x3><x4>9.07916E-05</x4><x5>0.016633016</x5><x6>8.28521E-06</x6><x7>0.000235763</x7><x8>2.85024E-05</x8><x9>2.56465E-05</x9><x10>0.000000000</x10><x11>1.05200E-05</x11><x12>3.25498E-06</x12><x13>6.39083E-06</x13><x14>0.000000000</x14><x15>7.43491E-06</x15></dataPoint>
+        <dataPoint><x1>1025</x1><x2>0.043489215</x2><x3>0.004589104</x3><x4>6.33834E-05</x4><x5>0.021423715</x5><x6>7.64459E-06</x6><x7>0.000187322</x7><x8>1.90110E-05</x8><x9>1.50899E-05</x9><x10>0.000000000</x10><x11>5.08475E-06</x11><x12>4.68578E-06</x12><x13>2.96493E-06</x13><x14>0.000000000</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>1050</x1><x2>0.043131641</x2><x3>0.002447604</x3><x4>4.76333E-05</x4><x5>0.023719327</x5><x6>5.97461E-06</x6><x7>0.000105489</x7><x8>4.20063E-06</x8><x9>6.35093E-06</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>1.55976E-06</x12><x13>0.000000000</x13><x14>0.000000000</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>1075</x1><x2>0.041491803</x2><x3>0.001350049</x3><x4>2.86761E-05</x4><x5>0.024903159</x5><x6>4.81208E-06</x6><x7>3.21732E-05</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.000000000</x14><x15>0.000000000</x15></dataPoint>
+        <dataPoint><x1>1100</x1><x2>0.040048143</x2><x3>0.000000000</x3><x4>0.000000000</x4><x5>0.026230091</x5><x6>0.000000000</x6><x7>6.45329E-07</x7><x8>0.000000000</x8><x9>0.000000000</x9><x10>0.000000000</x10><x11>0.000000000</x11><x12>0.000000000</x12><x13>0.000000000</x13><x14>0.000000000</x14><x15>0.000000000</x15></dataPoint>
+    </dataGroup>
+</experiment>

@@ -1,0 +1,52 @@
+# n-pentanol, Zero-RK reduction on SYNTHETIC points spanning the x*.xml condition ranges
+# (xml_synth/pent, made by synth_points.py; RCM as constant-volume IDT at Tc, pc)
+name: pent_synth
+mech_file: mechanisms/C3Mech401_nC5OH_s718_A_cantera.inp
+tran_file: mechanisms/C3MechV4.0.1_nC5OH_extended.TRAN
+solver: ZRK
+threads: 2
+method: DRGEP
+target_species: [NC5H11OH, O2, OH, HO2, H2O2, CO]
+keep_species: [N2, AR, HE, H2O]
+keep_rule: {min_carbon: 5, max_carbon: 5, min_oxygen: 1, regex: "", follow_dependencies: false}
+selective:
+  enabled: true
+  core_sources: [NC5H11OH]
+  core_eps: auto
+  max_evaluations: 6
+  error_share: 0.5
+  protect_core_reactions: true
+  core_as_sources: false
+error: {metric: relative, floor: 0.02}
+tolerance: 0.1
+job_time_limit: 60      # Zero-RK PSR at 1 atm / ~1000-1100 K can stall; such points are dropped
+targets:
+  - {xml: xml_synth/pent/synth_x00010001, points: "1-8", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010002, points: "1-8", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010003, points: "1-9", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010004, points: "1-10", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010005, points: "1-10", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010006, points: "1-13", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010007, points: "1-13", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x00010008, points: "1-13", metric: log, tolerance: 0.15}
+  - {xml: xml_synth/pent/synth_x10010001, points: "1-7", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x10010002, points: "1-9", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x10010003, points: "1-9", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x10010004, points: "1-10", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x10010005, points: "1-10", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x10010006, points: "1-10", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010001, points: "1-5", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010002, points: "1-4", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010003, points: "1-3", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010004, points: "1-3", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010005, points: "1-5", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010006, points: "1-3", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010007, points: "1-4", metric: relative, tolerance: 0.1}
+  - {xml: xml_synth/pent/synth_x40010008, points: "1-3", metric: relative, tolerance: 0.1}
+eps_start: 0.01
+max_evaluations: 10
+sampling: {dT: 15, log_time_points: 25, max_points: 80}
+sensitivity_stage: {enabled: false}
+reaction_pruning: {enabled: true, max_evaluations: 6}
+workdir: rapod
+keep_optima_outputs: true
