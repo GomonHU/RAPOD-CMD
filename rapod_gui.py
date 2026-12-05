@@ -2,7 +2,8 @@
 """
 RAPOD4 GUI - Streamlit front end for rapod4.py
 
-Start it from the Optima++ root folder (where bin/Release/OptimaPP is):
+Start it from the Optima++ root folder (where bin/Release/OptimaPP is), or from any
+folder with mechanisms/ and xml/ for the standalone (Cantera) backend:
     streamlit run rapod_gui.py
 """
 from __future__ import annotations
@@ -51,7 +52,10 @@ def root() -> Path:
 
 @st.cache_data(show_spinner=False)
 def mech_species(path: str, mtime: float) -> list[str]:
-    """Species names from the SPECIES block of a Chemkin file."""
+    """Species names from the SPECIES block of a Chemkin file (or a Cantera YAML file)."""
+    if path.lower().endswith((".yaml", ".yml")):
+        d = yaml.safe_load(Path(path).read_text(errors="replace")) or {}
+        return [str(sp_["name"]) for sp_ in d.get("species", [])]
     txt = Path(path).read_text(errors="replace")
     out, inside = [], False
     for line in txt.splitlines():
@@ -79,6 +83,11 @@ print(f"[rapod_gui] stage 3 reached after {time.time() - _T0:.1f} s", flush=True
 @st.cache_data(show_spinner=False)
 def mech_composition(path: str, mtime: float) -> dict:
     """{species: {element: count}} from the THERMO block (NASA 7 format, line 1)."""
+    if path.lower().endswith((".yaml", ".yml")):
+        d = yaml.safe_load(Path(path).read_text(errors="replace")) or {}
+        return {str(sp_["name"]).upper(): {str(e).upper(): int(round(float(n)))
+                                           for e, n in (sp_.get("composition") or {}).items()}
+                for sp_ in d.get("species", [])}
     comp, inside = {}, False
     for line in Path(path).read_text(errors="replace").splitlines():
         u = line[:6].upper()
@@ -214,6 +223,14 @@ def optima_path(c: dict) -> Path:
         os.chdir(cwd)
 
 
+def backend_of(c: dict) -> str:
+    """Simulation backend the job will use: 'optima' or 'cantera' (standalone)."""
+    b = c.get("backend", "auto")
+    if b == "auto":
+        return "optima" if optima_path(c).exists() else "cantera"
+    return b
+
+
 def running_pid(name: str) -> int | None:
     f = job_dir(name) / "gui_run.pid"
     if f.exists():
@@ -235,7 +252,7 @@ def running_pid(name: str) -> int | None:
 
 def defaults() -> dict:
     return dict(
-        name="job1", mech="", tran="", solver="OS", threads=8,
+        name="job1", mech="", tran="", solver="OS", threads=8, backend="auto",
         optima="./bin/Release/OptimaPP", settings_tag="", timeout=0, timeout_factor=5.0,
         method="DRGEP", target_species=[], keep_species=["N2", "AR", "HE"],
         keep_min_C=0, keep_max_C=0, keep_min_O=0, keep_regex="", keep_follow=False,
@@ -253,6 +270,7 @@ def to_yaml_dict(c: dict) -> dict:
     d = {
         "name": c["name"], "mech_file": c["mech"], "solver": c["solver"],
         "threads": int(c["threads"]), "optima": c["optima"], "method": c["method"],
+        "backend": c.get("backend", "auto"),
         "target_species": list(c["target_species"]), "keep_species": list(c["keep_species"]),
         "keep_rule": {"min_carbon": int(c["keep_min_C"]), "max_carbon": int(c["keep_max_C"]),
                       "min_oxygen": int(c["keep_min_O"]), "regex": c["keep_regex"],
@@ -314,6 +332,7 @@ def from_yaml_dict(d: dict) -> dict:
     c["mech"] = d.get("mech_file") or (f"mechanisms/{d['mechanism']}.inp" if d.get("mechanism") else "")
     for k_cfg, k in [("tran_file", "tran"), ("solver", "solver"), ("threads", "threads"),
                      ("optima", "optima"), ("settings_tag", "settings_tag"), ("timeout", "timeout"),
+                     ("backend", "backend"),
                      ("method", "method"), ("tolerance", "tolerance"), ("timeout_factor", "timeout_factor"), ("eps_start", "eps_start"),
                      ("max_evaluations", "max_eval"), ("keep_optima_outputs", "keep_outputs")]:
         if d.get(k_cfg) is not None:
@@ -431,8 +450,10 @@ def check(c: dict, species: list[str]) -> list[str]:
     errs = []
     if not c["mech"] or not (root() / c["mech"]).exists():
         errs.append("Select a mechanism file.")
-    if not optima_path(c).exists():
-        errs.append(f"Optima++ executable not found: {c['optima']} (is the root folder right?)")
+    standalone = backend_of(c) == "cantera"
+    if not standalone and not optima_path(c).exists():
+        errs.append(f"Optima++ executable not found: {c['optima']} (is the root folder right? "
+                    "Or choose the standalone Cantera backend.)")
     if not c["target_species"]:
         errs.append("Choose at least one target species.")
     if species:
@@ -462,6 +483,17 @@ def check(c: dict, species: list[str]) -> list[str]:
                 errs.append(f"{Path(str(r['xml'])).name}: unknown species {bad}")
     flames = [str(r["xml"]) for _, r in used.iterrows()
               if (root() / str(r["xml"])).exists() and rapod4.is_flame(str(root() / str(r["xml"])))]
+    yaml_mech = str(c["mech"]).lower().endswith((".yaml", ".yml"))
+    if standalone:
+        if yaml_mech:
+            flames = []                          # transport data is in the YAML file
+        if c["metric"] == "errf" or any(str(r.get("metric", "")) == "errf"
+                                        for _, r in used.iterrows()):
+            errs.append("The errf metric needs Optima++; use relative or log with the "
+                        "standalone backend.")
+    elif yaml_mech:
+        errs.append("Optima++ needs a Chemkin mechanism (.inp); YAML files work only with the "
+                    "standalone backend.")
     if flames and not c["tran"]:
         errs.append(f"{Path(flames[0]).name} is a flame: select a transport file.")
     elif flames and c["mech"] and (root() / c["mech"]).exists():
@@ -502,11 +534,24 @@ c = st.session_state.cfg
 # =============================================================================
 with st.sidebar:
     st.title("RAPOD4")
-    st.caption("Mechanism reduction with Optima++")
-    st.text_input("Optima++ root folder", value=str(root()), key="root",
-                  help="Folder containing bin/Release/OptimaPP, mechanisms/ and xml/")
+    st.caption("Mechanism reduction with Optima++ or standalone Cantera")
+    st.text_input("Working folder (Optima++ root)", value=str(root()), key="root",
+                  help="An Optima++ installation (bin/Release/OptimaPP, mechanisms/, xml/), or "
+                       "for the standalone backend any folder with mechanisms/ and xml/")
+    BACKENDS = ["auto", "optima", "cantera"]
+    c["backend"] = st.selectbox(
+        "Simulation backend", BACKENDS,
+        index=BACKENDS.index(c.get("backend", "auto")) if c.get("backend") in BACKENDS else 0,
+        format_func={"auto": "auto (Optima++ if found, else Cantera)", "optima": "Optima++",
+                     "cantera": "standalone Cantera"}.get,
+        help="Standalone Cantera reads the XML files and simulates shock tube / RCM ignition "
+             "delays, JSRs and laminar flame speeds itself; no Optima++ needed.")
     ok_root = optima_path(c).exists()
-    st.markdown(("✅ Optima++ found" if ok_root else "⚠️ Optima++ executable not found"))
+    if backend_of(c) == "optima":
+        st.markdown("✅ Optima++ found" if ok_root else "⚠️ Optima++ executable not found")
+    else:
+        st.markdown("✅ Standalone Cantera backend" + (" (Optima++ not found)" if not ok_root
+                                                       and c["backend"] == "auto" else ""))
 
     st.divider()
     st.subheader("Configuration file")
@@ -563,9 +608,12 @@ with tab_setup:
     with col1:
         st.subheader("Mechanism")
         mechs = list_files("mechanisms", "*.inp")
+        if backend_of(c) == "cantera":
+            mechs += list_files("mechanisms", "*.yaml")
         if c["mech"] and c["mech"] not in mechs:
             mechs = [c["mech"]] + mechs
-        c["mech"] = st.selectbox("Mechanism file (mechanisms/*.inp)", mechs or [""],
+        c["mech"] = st.selectbox("Mechanism file (mechanisms/*.inp, *.yaml standalone)",
+                                 mechs or [""],
                                  index=(mechs.index(c["mech"]) if c["mech"] in mechs else 0))
         species: list[str] = []
         if c["mech"] and (root() / c["mech"]).exists():

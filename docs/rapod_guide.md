@@ -229,6 +229,27 @@ that were not among the targets (up to 0.48). The stage removes exactly what the
 cover every condition the mechanism will be used at. With few targets use it only on
 `scope: borderline`, or rank on a small set and accept on a representative one.
 
+## Without Optima++: the standalone Cantera backend
+
+Set `backend: cantera` in the job (GUI: sidebar, *Simulation backend*), or start with
+`python3 rapod4.py job.yaml --backend cantera`. Every simulation is then done by Cantera in
+`rapod_standalone.py`, in `threads` parallel processes, and every candidate mechanism is built with
+Cantera (removed species take their reactions with them; a removed reaction takes its duplicates and
+reverse-written copies with it, as in Optima++). The job folder only needs `mechanisms/` and `xml/`.
+
+* Shock tube and RCM ignition delays, JSR outlet concentrations and laminar flame speeds are supported.
+  RCM files need their volume histories (`dataPointLink` groups) for the compression; without them the
+  given T and p are taken as the compressed state.
+* The `solver` setting of the targets is ignored, and `errf` and flame databases are not available.
+* The mechanism can be a Chemkin file (converted once with ck2yaml, with the same C3Mech /
+  LOWMX simplifications as the analysis copy; flames need the transport file) or a Cantera `.yaml`.
+* The final mechanism is written as `.inp` (+ `.tran` for flames) and `.yaml` into `mechanisms/`.
+* Checkpoints and `--resume` work as with Optima++; the checkpoints of the two backends are kept apart.
+
+With `backend: auto` (default) the job uses Optima++ when the executable is found and Cantera otherwise.
+`--root /path/to/OptimaPP` (or `optima_root:` in the job) makes that folder the working folder, so the job
+can be started from anywhere.
+
 ## Other settings
 
 - **Error metric.** *relative* suits IDT and flame speed. *log* suits concentrations. *errf* uses the Optima++ E

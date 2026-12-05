@@ -53,8 +53,18 @@ Usage
     python3 rapod4.py jobs.csv              # legacy RAPOD3 jobs.csv also works
     python3 rapod4.py rapod.yaml --resume   # reuse finished Optima++ runs
     python3 rapod4.py rapod.yaml --analysis-only
+    python3 rapod4.py rapod.yaml --root /path/to/OptimaPP     # Optima++ installation
+    python3 rapod4.py rapod.yaml --backend cantera            # no Optima++ needed
 
-Run it from the Optima++ root folder (where bin/Release/OptimaPP lives).
+Backends (backend: in the config, or --backend):
+    optima   Optima++ runs every simulation (MECHTEST / MECHMOD), as before.
+    cantera  standalone: the reducer reads the XML files, builds the candidate
+             mechanisms and simulates them with Cantera (rapod_standalone.py).
+             Shock tube / RCM ignition delays, JSR and laminar flame speeds.
+    auto     (default) optima when the Optima++ executable is found, else cantera.
+
+Paths in the config are relative to the working folder: the Optima++ root given
+with --root / optima_root, otherwise the folder rapod4 is started from.
 """
 
 from __future__ import annotations
@@ -121,6 +131,8 @@ class Config:
     solver: str = "OS"
     threads: int = 4
     optima: str = "./bin/Release/OptimaPP"
+    backend: str = "auto"            # auto | optima | cantera (standalone)
+    optima_root: str | None = None   # Optima++ installation (working folder of the job)
     settings_tag: str | None = None
     sigma_file: str | None = None
     extra_mechtest_lines: list[str] = field(default_factory=list)
@@ -287,6 +299,7 @@ def load_config(path: str) -> Config:
     mech = d.get("mech_file") or os.path.join("mechanisms", f"{d['mechanism']}.inp")
     cfg = Config(name=d.get("name", Path(path).stem), mech_file=mech)
     simple = ["tran_file", "solver", "threads", "optima", "settings_tag", "sigma_file",
+              "backend", "optima_root",
               "method", "eps_start", "max_evaluations", "workdir", "timeout",
               "keep_optima_outputs"]
     if "timeout_factor" in d and d["timeout_factor"]:
@@ -511,10 +524,29 @@ def resolve_optima(path: str) -> str:
     return path
 
 
+BACKENDS = ("auto", "optima", "cantera")
+
+
+def resolve_backend(cfg: Config) -> str:
+    """'optima' or 'cantera' (standalone). auto: Optima++ if its executable is found."""
+    b = str(cfg.backend or "auto").strip().lower()
+    b = {"optimapp": "optima", "optima++": "optima", "standalone": "cantera",
+         "ct": "cantera"}.get(b, b)
+    if b not in BACKENDS:
+        sys.exit(f"Unknown backend '{cfg.backend}'. Choose one of {BACKENDS}.")
+    if b == "auto":
+        b = "optima" if os.path.isfile(cfg.optima) else "cantera"
+    return b
+
+
 def _validate(cfg: Config) -> Config:
     cfg.optima = resolve_optima(cfg.optima)
-    if not os.path.isfile(cfg.optima):
-        print(f"[warning] Optima++ executable not found: {cfg.optima} (set 'optima:' in the config)")
+    if os.environ.get("RAPOD_BACKEND"):         # --backend on the command line
+        cfg.backend = os.environ["RAPOD_BACKEND"]
+    cfg.backend = resolve_backend(cfg)
+    if cfg.backend == "optima" and not os.path.isfile(cfg.optima):
+        print(f"[warning] Optima++ executable not found: {cfg.optima} (set 'optima:' in the config, "
+              "give the installation with --root, or use backend: cantera)")
     cfg.method = cfg.method.upper()
     if cfg.method not in METHODS:
         sys.exit(f"Unknown method '{cfg.method}'. Choose one of {METHODS}.")
@@ -550,6 +582,8 @@ def _validate(cfg: Config) -> Config:
             sys.exit("selective.error_share must be in (0, 1].")
         if cfg.sel_eps is not None and cfg.sel_eps < 0:
             sys.exit("selective.core_eps must be >= 0 or 'auto'.")
+    if cfg.backend == "cantera":
+        return _validate_standalone(cfg)
     if cfg.flame_db:
         fl = [t for t in cfg.targets if is_flame(t.xml)]
         if not any(t.solver == "ZRK" for t in fl):
@@ -583,11 +617,49 @@ def _validate(cfg: Config) -> Config:
     return cfg
 
 
+def _validate_standalone(cfg: Config) -> Config:
+    """Checks of the standalone (Cantera) backend."""
+    if any(t.metric == "errf" for t in cfg.targets):
+        sys.exit("The errf metric needs Optima++ (experimental uncertainties); use relative or "
+                 "log with the standalone backend.")
+    other = sorted({t.solver for t in cfg.targets} - {"cantera"})
+    if other:
+        print(f"[note] standalone backend: every target is simulated with Cantera "
+              f"(solver setting {', '.join(other)} ignored)")
+    for t in cfg.targets:
+        t.solver = "cantera"
+    cfg.solver = "cantera"
+    flames = [t.xml for t in cfg.targets if is_flame(t.xml)]
+    if flames and Path(cfg.mech_file).suffix.lower() not in (".yaml", ".yml"):
+        side = Path(cfg.mech_file).with_suffix(".yaml")
+        if not cfg.tran_file and not side.exists():
+            sys.exit(f"Flame targets ({', '.join(flames)}) need a transport file (tran_file).")
+        if cfg.tran_file and not os.path.exists(cfg.tran_file):
+            sys.exit(f"Transport file not found: {cfg.tran_file}")
+        miss = missing_transport(cfg)
+        if miss:
+            sys.exit(f"{len(miss)} species have no transport data in {cfg.tran_file}. "
+                     f"Missing: {' '.join(miss)}")
+    return cfg
+
+
+def make_runner(cfg: Config, resume: bool = False):
+    """Simulation backend of a job: OptimaRunner or the standalone CanteraRunner."""
+    if cfg.backend == "cantera":
+        import rapod_standalone as rs
+        return rs.CanteraRunner(cfg, resume, parse_xml=parse_xml, fallback=cantera_fallback,
+                                reaction_key=reaction_key, canonical_group=canonical_group,
+                                is_flame=is_flame)
+    return OptimaRunner(cfg, resume)
+
+
 # =============================================================================
 # Optima++ interface
 # =============================================================================
 class OptimaRunner:
     """Writes Optima++ input files, runs them and parses the results."""
+
+    backend = "optima"
 
     def __init__(self, cfg: Config, resume: bool = False):
         self.cfg = cfg
@@ -1056,7 +1128,7 @@ def c3_cantera_swap(lines: list[str]):
     return out, n_ck, n_ct
 
 
-def cantera_fallback(mech_file: str, outdir: Path) -> Path:
+def cantera_fallback(mech_file: str, outdir: Path, tran_file: str | None = None) -> Path:
     """Convert the mechanism with ck2yaml when Optima++ could not.
 
     Chemkin-Pro collider-specific fall-off keywords (LOWMX/LOWSP, TROEMX/TROESP,
@@ -1087,12 +1159,14 @@ def cantera_fallback(mech_file: str, outdir: Path) -> Path:
     tmp = outdir / (Path(mech_file).stem + "_cantera_analysis.inp")
     tmp.write_text("\n".join(out) + "\n")
     yml = outdir / (Path(mech_file).stem + "_analysis.yaml")
-    print(f"  Optima++ produced no Cantera file; converting with ck2yaml"
+    print(f"  Converting {Path(mech_file).name} with ck2yaml"
           + (f" ({changed} collider-specific fall-off lines simplified for the analysis)" if changed else ""))
     try:
-        _ck2yaml.convert(str(tmp), out_name=str(yml), quiet=True, permissive=True)
+        _ck2yaml.convert(str(tmp), transport_file=tran_file, out_name=str(yml), quiet=True,
+                         permissive=True)
     except TypeError:
-        _ck2yaml.convert_mech(str(tmp), out_name=str(yml), quiet=True, permissive=True)
+        _ck2yaml.convert_mech(str(tmp), transport_file=tran_file, out_name=str(yml), quiet=True,
+                              permissive=True)
     except SystemExit:
         sys.exit(f"ck2yaml could not convert {tmp}; see the messages above.")
     return yml
@@ -1641,7 +1715,7 @@ def build_lumped(yaml_file: Path, groups: list, out_inp: Path,
 class Reducer:
     def __init__(self, cfg: Config, resume=False):
         self.cfg = cfg
-        self.run = OptimaRunner(cfg, resume)
+        self.run = make_runner(cfg, resume)
         self.root = self.run.root
         self.ref_tag = f"{cfg.name}_ref"
         self.ref_results: dict = {}
@@ -1671,6 +1745,8 @@ class Reducer:
                 h.update(hashlib.md5(x.read_bytes()).digest())
         h.update(f"|{c.flame_db}|{c.job_time_limit}|{c.settings_tag}|"
                  f"{';'.join(c.extra_mechtest_lines)}".encode())
+        if self.run.backend != "optima":       # optima keys stay as they were
+            h.update(f"|backend:{self.run.backend}".encode())
         return h.hexdigest()[:12]
 
     def _ck_eval_dir(self) -> Path:
@@ -1998,8 +2074,10 @@ class Reducer:
         else:
             key = ";".join(f"{t.xml}:{','.join(map(str, t.points))}:{t.metric}:{t.solver}"
                            for t in cfg.targets)
-        if cfg.flame_db:              # flame results depend on the starting guesses
+        if cfg.flame_db and self.run.backend == "optima":   # flame results depend on the guesses
             key += "|fdb:" + cfg.flame_db
+        if self.run.backend != "optima":
+            key += "|backend:" + self.run.backend
         if mech_file:
             key += "|mech:" + hashlib.md5(Path(mech_file).read_bytes()).hexdigest()
         h = hashlib.md5((" ".join(sorted(remove_species)) + "|" +
@@ -2340,6 +2418,7 @@ class Reducer:
         pd.DataFrame(rows).to_csv(self.root / "lumping_groups.csv", index=False)
         sel = "_sel" if cfg.sel_enabled else ""
         dst = Path("mechanisms") / f"{cfg.mech_name}_{cfg.method}{sel}_lumped_{nsp}sp_{cfg.name}.inp"
+        dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(f, dst)
         print(f"  Lumped {good} of {len(groups)} groups: {nsp} species, "
               f"{self._count_reactions(f)} reactions")
@@ -2359,9 +2438,14 @@ class Reducer:
         sel = "_sel" if cfg.sel_enabled else ""
         # job name in the file name: two jobs ending with the same size must not overwrite each other
         dst = Path("mechanisms") / f"{cfg.mech_name}_{cfg.method}{sel}_{n_sp}sp_{cfg.name}.inp"
+        dst.parent.mkdir(parents=True, exist_ok=True)
         (self.root / "final_mechanism.txt").write_text(f"{dst}\n{src}\n")
         if src.exists():
             shutil.copy(src, dst)
+        for ext in (".tran", ".yaml"):          # standalone backend: transport + Cantera copies
+            side = src.with_suffix(ext) if ext == ".tran" else self.run.yaml_path(tag)
+            if side.exists() and self.run.backend != "optima":
+                shutil.copy(side, dst.with_suffix(ext))
         (self.root / "removed_species.txt").write_text("\n".join(sorted(removed_sp)) + "\n")
         (self.root / "removed_reactions.txt").write_text("\n".join(removed_rx) + "\n")
         print(f"  {n_sp} species, {self._count_reactions(src)} reactions (detailed: "
@@ -2373,7 +2457,8 @@ class Reducer:
                   f"-> {self.root / 'core_species.txt'}")
         print(f"  Mechanism: {dst}")
         print(f"  Log of all evaluations: {self.root / 'evaluation_log.csv'}")
-        print(f"  Optima++ runs in this session: {self.count}")
+        print(f"  {'Optima++' if self.run.backend == 'optima' else 'Cantera'} runs in this "
+              f"session: {self.count}")
 
 
 def main():
@@ -2383,13 +2468,32 @@ def main():
     ap.add_argument("--analysis-only", action="store_true",
                     help="only run the reference and write the species scores")
     ap.add_argument("--method", choices=METHODS, help="override the reduction method")
+    ap.add_argument("--backend", choices=BACKENDS,
+                    help="simulation backend: optima, cantera (standalone) or auto")
+    ap.add_argument("--root", help="Optima++ installation / working folder (paths in the config "
+                                   "are relative to it); overrides optima_root")
     a = ap.parse_args()
 
-    cfg = load_config(a.config)
+    cfg_path = os.path.abspath(a.config)
+    root = a.root
+    if root and not os.path.exists(cfg_path):     # config given relative to the root folder
+        cfg_path = os.path.join(os.path.abspath(os.path.expanduser(root)), a.config)
+    if not root and not cfg_path.lower().endswith(".csv") and yaml is not None:
+        with open(cfg_path, encoding="utf-8") as f:
+            root = (yaml.safe_load(f) or {}).get("optima_root")
+    if root:
+        root = os.path.abspath(os.path.expanduser(str(root)))
+        if not os.path.isdir(root):
+            sys.exit(f"Root folder not found: {root}")
+        os.chdir(root)
+        print(f"Working folder: {root}")
+    if a.backend:
+        os.environ["RAPOD_BACKEND"] = a.backend
+    cfg = load_config(cfg_path)
     if a.method:
         cfg.method = a.method
-    print(f"RAPOD4 | job '{cfg.name}' | {cfg.mech_file} | solver(s) {', '.join(cfg.solvers)} | "
-          f"method {cfg.method} | metric {cfg.error_metric}")
+    print(f"RAPOD4 | job '{cfg.name}' | backend {cfg.backend} | {cfg.mech_file} | solver(s) "
+          f"{', '.join(cfg.solvers)} | method {cfg.method} | metric {cfg.error_metric}")
     for t in cfg.targets:
         print(f"  target {t.xml} points {t.points} tolerance {t.tolerance} "
               f"metric {t.metric} solver {t.solver}")
