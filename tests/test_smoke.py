@@ -37,11 +37,47 @@ def test_datared_selection_on_bundled_xml():
     assert block.startswith("# generated") and "targets:" in block
 
 
-def test_gui_script_runs_headless():
+def test_gui_script_runs_headless(tmp_path, monkeypatch):
     import pytest
     pytest.importorskip("streamlit.testing.v1")
+    monkeypatch.setenv("RAPOD_GUI_PREFS", str(tmp_path / "prefs.yaml"))
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "rapod_gui.py"), default_timeout=120)
     at.session_state["root"] = str(ROOT)
     at.run()
     assert not at.exception
+
+
+def test_gui_folder_and_backend_are_saved(tmp_path, monkeypatch):
+    """Loading a job switches to its optima_root; saving writes folder, backend and limits;
+    the folder is remembered for the next session."""
+    import pytest
+    pytest.importorskip("streamlit.testing.v1")
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv("RAPOD_GUI_PREFS", str(tmp_path / "prefs.yaml"))
+    work, start = tmp_path / "work", tmp_path / "start"
+    (work / "xml").mkdir(parents=True)
+    start.mkdir()
+    job = {"name": "j", "mech_file": "mechanisms/m.yaml", "backend": "cantera",
+           "optima_root": str(work), "job_time_limit": 30, "target_species": ["CH4"],
+           "targets": [{"xml": "xml/x", "points": "all"}]}
+    (start / "job.yaml").write_text(yaml.safe_dump(job))
+    at = AppTest.from_file(str(ROOT / "rapod_gui.py"), default_timeout=120)
+    at.session_state["root"] = str(start)
+    at.run()
+    next(x for x in at.sidebar.selectbox if x.label == "Load").set_value("job.yaml")
+    at.run()
+    next(b for b in at.sidebar.button if b.label == "Load selected").click()
+    at.run()
+    assert not at.exception
+    assert Path(at.session_state["root"]).resolve() == work.resolve()
+    next(t for t in at.sidebar.text_input if t.label == "Save as").set_value("saved.yaml")
+    at.run()
+    next(b for b in at.sidebar.button if b.label == "Save configuration").click()
+    at.run()
+    d = yaml.safe_load((work / "saved.yaml").read_text())
+    assert d["backend"] == "cantera" and d["job_time_limit"] == 30
+    assert Path(d["optima_root"]).resolve() == work.resolve()
+    at2 = AppTest.from_file(str(ROOT / "rapod_gui.py"), default_timeout=120)
+    at2.run()
+    assert Path(at2.session_state["root"]).resolve() == work.resolve()

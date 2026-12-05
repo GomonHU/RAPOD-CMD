@@ -2481,6 +2481,10 @@ def main():
     if not root and not cfg_path.lower().endswith(".csv") and yaml is not None:
         with open(cfg_path, encoding="utf-8") as f:
             root = (yaml.safe_load(f) or {}).get("optima_root")
+        if root and not os.path.isdir(os.path.expanduser(str(root))):
+            # e.g. a job file saved by the GUI on another machine
+            print(f"[warning] optima_root {root} not found; working in {os.getcwd()}")
+            root = None
     if root:
         root = os.path.abspath(os.path.expanduser(str(root)))
         if not os.path.isdir(root):

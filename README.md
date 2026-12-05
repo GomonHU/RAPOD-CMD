@@ -16,6 +16,12 @@ The reduction runs with one of two simulation backends:
 
 `backend: auto` (the default) uses Optima++ when its executable is found, and Cantera otherwise.
 
+In the GUI all of this is set in the sidebar: the **working folder** (the Optima++ installation, or any
+folder with `mechanisms/` and `xml/`) and the **simulation backend**. Time limits and the Optima++
+executable are on the *Advanced* tab. Saving a configuration stores the folder (`optima_root`), the backend
+and the limits in the job file; loading one switches to its folder. The last folder is remembered
+between sessions in `~/.rapod_gui.yaml`.
+
 Optima++ itself, the mechanisms (NUIGMech, C3Mech) and the Zero-RK binaries are **not** part of this repository.
 
 ## Contents

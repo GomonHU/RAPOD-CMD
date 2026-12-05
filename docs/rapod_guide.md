@@ -231,7 +231,7 @@ cover every condition the mechanism will be used at. With few targets use it onl
 
 ## Without Optima++: the standalone Cantera backend
 
-Set `backend: cantera` in the job (GUI: sidebar, *Simulation backend*), or start with
+Set `backend: cantera` in the job (GUI: sidebar, *Simulation backend*; it is saved with the job), or start with
 `python3 rapod4.py job.yaml --backend cantera`. Every simulation is then done by Cantera in
 `rapod_standalone.py`, in `threads` parallel processes, and every candidate mechanism is built with
 Cantera (removed species take their reactions with them; a removed reaction takes its duplicates and

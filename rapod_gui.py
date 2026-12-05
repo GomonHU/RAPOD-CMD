@@ -46,6 +46,28 @@ print(f"[rapod_gui] stage 2 reached after {time.time() - _T0:.1f} s", flush=True
 # =============================================================================
 # helpers
 # =============================================================================
+PREFS = Path(os.environ.get("RAPOD_GUI_PREFS", Path.home() / ".rapod_gui.yaml"))
+
+
+def load_prefs() -> dict:
+    """GUI settings kept between sessions (last working folder)."""
+    try:
+        return yaml.safe_load(PREFS.read_text()) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+
+
+def save_prefs(**kw):
+    d = load_prefs()
+    if all(d.get(k) == v for k, v in kw.items()):
+        return
+    d.update(kw)
+    try:
+        PREFS.write_text(yaml.safe_dump(d, sort_keys=False))
+    except OSError:
+        pass
+
+
 def root() -> Path:
     return Path(st.session_state.get("root", os.getcwd())).expanduser()
 
@@ -252,7 +274,8 @@ def running_pid(name: str) -> int | None:
 
 def defaults() -> dict:
     return dict(
-        name="job1", mech="", tran="", solver="OS", threads=8, backend="auto",
+        name="job1", mech="", tran="", solver="OS", threads=8, backend="auto", optima_root="",
+        job_time_limit=0,
         optima="./bin/Release/OptimaPP", settings_tag="", timeout=0, timeout_factor=5.0,
         method="DRGEP", target_species=[], keep_species=["N2", "AR", "HE"],
         keep_min_C=0, keep_max_C=0, keep_min_O=0, keep_regex="", keep_follow=False,
@@ -270,7 +293,7 @@ def to_yaml_dict(c: dict) -> dict:
     d = {
         "name": c["name"], "mech_file": c["mech"], "solver": c["solver"],
         "threads": int(c["threads"]), "optima": c["optima"], "method": c["method"],
-        "backend": c.get("backend", "auto"),
+        "backend": c.get("backend", "auto"), "optima_root": str(root().resolve()),
         "target_species": list(c["target_species"]), "keep_species": list(c["keep_species"]),
         "keep_rule": {"min_carbon": int(c["keep_min_C"]), "max_carbon": int(c["keep_max_C"]),
                       "min_oxygen": int(c["keep_min_O"]), "regex": c["keep_regex"],
@@ -305,6 +328,8 @@ def to_yaml_dict(c: dict) -> dict:
         d["settings_tag"] = c["settings_tag"]
     if c["timeout"]:
         d["timeout"] = float(c["timeout"])
+    if c.get("job_time_limit"):
+        d["job_time_limit"] = float(c["job_time_limit"])
     d["timeout_factor"] = float(c["timeout_factor"])
     if c.get("fdb"):
         d["flame_database"] = {"name": c["fdb"]}
@@ -332,7 +357,8 @@ def from_yaml_dict(d: dict) -> dict:
     c["mech"] = d.get("mech_file") or (f"mechanisms/{d['mechanism']}.inp" if d.get("mechanism") else "")
     for k_cfg, k in [("tran_file", "tran"), ("solver", "solver"), ("threads", "threads"),
                      ("optima", "optima"), ("settings_tag", "settings_tag"), ("timeout", "timeout"),
-                     ("backend", "backend"),
+                     ("backend", "backend"), ("optima_root", "optima_root"),
+                     ("job_time_limit", "job_time_limit"),
                      ("method", "method"), ("tolerance", "tolerance"), ("timeout_factor", "timeout_factor"), ("eps_start", "eps_start"),
                      ("max_evaluations", "max_eval"), ("keep_optima_outputs", "keep_outputs")]:
         if d.get(k_cfg) is not None:
@@ -518,10 +544,15 @@ def check(c: dict, species: list[str]) -> list[str]:
 # =============================================================================
 # state
 # =============================================================================
+if "_pending_root" in st.session_state:          # set by "Load": switch to the job's folder
+    st.session_state["root"] = st.session_state.pop("_pending_root")
+if "root" not in st.session_state:
+    pr = load_prefs().get("root")
+    st.session_state["root"] = pr if pr and Path(pr).expanduser().is_dir() else os.getcwd()
 if "cfg" not in st.session_state:
     st.session_state.cfg = defaults()
-    # load the last saved config of the folder if there is one
-    last = Path(os.getcwd()) / "rapod_gui_last.yaml"
+    # load the last started config of the folder if there is one
+    last = root() / "rapod_gui_last.yaml"
     if last.exists():
         try:
             st.session_state.cfg = from_yaml_dict(yaml.safe_load(last.read_text()))
@@ -535,9 +566,14 @@ c = st.session_state.cfg
 with st.sidebar:
     st.title("RAPOD4")
     st.caption("Mechanism reduction with Optima++ or standalone Cantera")
-    st.text_input("Working folder (Optima++ root)", value=str(root()), key="root",
+    st.text_input("Working folder (Optima++ root)", key="root",
                   help="An Optima++ installation (bin/Release/OptimaPP, mechanisms/, xml/), or "
-                       "for the standalone backend any folder with mechanisms/ and xml/")
+                       "for the standalone backend any folder with mechanisms/ and xml/. "
+                       "Remembered for the next session and saved in the job files (optima_root).")
+    if root().is_dir():
+        save_prefs(root=str(root().resolve()))
+    else:
+        st.error("This folder does not exist.")
     BACKENDS = ["auto", "optima", "cantera"]
     c["backend"] = st.selectbox(
         "Simulation backend", BACKENDS,
@@ -547,6 +583,7 @@ with st.sidebar:
         help="Standalone Cantera reads the XML files and simulates shock tube / RCM ignition "
              "delays, JSRs and laminar flame speeds itself; no Optima++ needed.")
     ok_root = optima_path(c).exists()
+    RUN = "Optima++" if backend_of(c) == "optima" else "Cantera"
     if backend_of(c) == "optima":
         st.markdown("✅ Optima++ found" if ok_root else "⚠️ Optima++ executable not found")
     else:
@@ -579,13 +616,17 @@ with st.sidebar:
                 st.session_state.cfg = from_yaml_dict(d)
             else:
                 st.session_state.cfg = from_yaml_dict(yaml.safe_load(p.read_text()))
+            jr = st.session_state.cfg.get("optima_root")
+            if jr and Path(jr).expanduser().is_dir() and \
+                    Path(jr).expanduser().resolve() != root().resolve():
+                st.session_state["_pending_root"] = str(Path(jr).expanduser())
             st.rerun()
         except Exception as e:
             st.error(f"Could not load: {e}")
     save_name = st.text_input("Save as", value=f"rapod_{c['name']}.yaml")
     if st.button("Save configuration"):
         (root() / save_name).write_text(yaml.safe_dump(to_yaml_dict(c), sort_keys=False))
-        st.success(f"Saved {save_name}")
+        st.success(f"Saved {root() / save_name} (with the working folder and backend)")
 
 # =============================================================================
 # main tabs
@@ -627,11 +668,15 @@ with tab_setup:
         c["tran"] = st.selectbox("Transport file (only needed for flames)", trans,
                                  index=trans.index(c["tran"]) if c["tran"] in trans else 0)
         c["name"] = st.text_input("Job name", c["name"],
-                                  help="Results go to rapod/<name>/, Optima++ runs to outputs/<name>_*.opp")
+                                  help="Results go to rapod/<name>/ (Optima++ runs: outputs/<name>_*.opp)")
         cc1, cc2 = st.columns(2)
         c["solver"] = cc1.selectbox("Default solver (can be set per dataset)", SOLVERS,
-                                    index=SOLVERS.index(c["solver"]) if c["solver"] in SOLVERS else 0)
-        c["threads"] = cc2.number_input("Threads", 1, 128, int(c["threads"]))
+                                    index=SOLVERS.index(c["solver"]) if c["solver"] in SOLVERS else 0,
+                                    disabled=backend_of(c) == "cantera",
+                                    help="Optima++ backend only; standalone runs use Cantera")
+        c["threads"] = cc2.number_input("Threads", 1, 128, int(c["threads"]),
+                                        help="Parallel simulations (Optima++ THREAD_LIMIT or "
+                                             "Cantera worker processes)")
 
     with col2:
         st.subheader("Species")
@@ -683,7 +728,7 @@ with tab_setup:
                     help="The core stage may use this fraction of each tolerance; the rest "
                          "is left for the base reduction")
                 s4, s5 = st.columns(2)
-                c["sel_max"] = s4.number_input("Max. Optima++ runs (core)", 2, 50, int(c["sel_max"]))
+                c["sel_max"] = s4.number_input(f"Max. {RUN} runs (core)", 2, 50, int(c["sel_max"]))
                 c["sel_protect_rx"] = s5.toggle("Protect core reactions from pruning",
                                                 bool(c["sel_protect_rx"]))
                 c["sel_core_src"] = st.toggle(
@@ -764,7 +809,8 @@ with tab_targets:
                     "solver", options=["default"] + SOLVERS, default="default",
                     help="default = the solver on the Mechanism & species tab. Datasets with "
                          "different solvers run as separate MECHTEST blocks of the same "
-                         "Optima++ run (e.g. OS for shock tube/RCM/JSR, ZRK for flames)."),
+                         "Optima++ run (e.g. OS for shock tube/RCM/JSR, ZRK for flames). "
+                         "Ignored by the standalone Cantera backend."),
                 "species": st.column_config.TextColumn("extra target species",
                                                        help="Comma separated, this dataset only"),
                 "datapoints": st.column_config.NumberColumn("datapoints in file", disabled=True),
@@ -778,7 +824,7 @@ with tab_targets:
                         str(root() / str(r["xml"])))))
                 except Exception:
                     pass
-        st.caption(f"{n_sim} simulations per Optima++ run")
+        st.caption(f"{n_sim} simulations per {RUN} run")
 
 # --------------------------------------------------- reduction methods tab
 with tab_pipe:
@@ -803,7 +849,7 @@ with tab_pipe:
     with stage_box():
         st.markdown("#### ② Species selection by graph analysis")
         st.caption("Always runs. Species are scored by how strongly the targets depend on them; "
-                   "a threshold ε is bisected with Optima++ runs. Fast and safe; the main reduction.")
+                   "a threshold ε is bisected with validation runs. Fast and safe; the main reduction.")
         methods = list(METHOD_INFO)
         g1, g2 = st.columns([2, 1])
         c["method"] = g1.radio("Graph method", methods, index=methods.index(c["method"]),
@@ -812,7 +858,7 @@ with tab_pipe:
                                          float(c["eps_start"] or 0.0), format="%.4f",
                                          help="Typical: DRGEP 0.01, DRG 0.1, PFA 0.2. "
                                               "The bisection moves away from it anyway.")
-        c["max_eval"] = g2.number_input("Max. Optima++ runs (threshold search)", 2, 100,
+        c["max_eval"] = g2.number_input(f"Max. {RUN} runs (threshold search)", 2, 100,
                                         int(c["max_eval"]))
         st.caption("Selective two-zone mode (fuel core first, then base chemistry): "
                    + ("**on**" if c["sel"] else "off")
@@ -836,8 +882,8 @@ with tab_pipe:
                                          disabled=not c["sa"] or c["sa_scope"] == "all")
         c["sa_max"] = e3.number_input("Max. candidates", 1, 2000, int(c["sa_max"]),
                                       disabled=not c["sa"],
-                                      help="Each candidate costs 1 Optima++ run for ranking")
-        c["sa_max_eval"] = e4.number_input("Max. Optima++ runs", 5, 5000,
+                                      help=f"Each candidate costs 1 {RUN} run for ranking")
+        c["sa_max_eval"] = e4.number_input(f"Max. {RUN} runs", 5, 5000,
                                            int(c.get("sa_max_eval", 200)), disabled=not c["sa"])
         c["sa_batch"] = st.toggle("Accumulate in batches with bisection (fewer runs)",
                                   bool(c.get("sa_batch", True)), disabled=not c["sa"])
@@ -849,7 +895,7 @@ with tab_pipe:
                    "kept in selective mode.")
         p1, p2 = st.columns([1, 1])
         c["rxn"] = p1.toggle("Enable stage ④", bool(c["rxn"]))
-        c["rxn_max"] = p2.number_input("Max. Optima++ runs", 2, 100, int(c["rxn_max"]),
+        c["rxn_max"] = p2.number_input(f"Max. {RUN} runs", 2, 100, int(c["rxn_max"]),
                                        disabled=not c["rxn"])
 
     with stage_box():
@@ -858,7 +904,7 @@ with tab_pipe:
                    "abundant member (rates scaled by pool shares). Small gains after a good stage ②.")
         c["lump"] = st.toggle("Enable stage ⑤", bool(c.get("lump", False)))
         l1, l2, l3, l4 = st.columns(4)
-        c["lump_max"] = l1.number_input("Max. Optima++ runs", 2, 50, int(c.get("lump_max", 8)),
+        c["lump_max"] = l1.number_input(f"Max. {RUN} runs", 2, 50, int(c.get("lump_max", 8)),
                                         disabled=not c["lump"])
         c["lump_thermo"] = l2.number_input("Thermo tolerance (G/RT)", 0.1, 10.0,
                                            float(c.get("lump_thermo", 3.0)), disabled=not c["lump"])
@@ -881,17 +927,29 @@ with tab_pipe:
 with tab_adv:
     b3 = st.container()
     with b3:
-        st.subheader("Optima++")
-        c["optima"] = st.text_input("Executable", c["optima"])
-        c["settings_tag"] = st.text_input("SETTINGS_TAG (optional)", c["settings_tag"] or "")
-        c["timeout"] = st.number_input("Time limit per candidate run [s] (0 = automatic)", 0, 10 ** 7,
+        st.subheader("Time limits")
+        t1, t2, t3 = st.columns(3)
+        c["timeout"] = t1.number_input("Per candidate run [s] (0 = automatic)", 0, 10 ** 7,
                                        int(c["timeout"] or 0))
-        c["timeout_factor"] = st.number_input(
+        c["timeout_factor"] = t2.number_input(
             "Automatic limit = reference run time ×", 1.5, 100.0, float(c["timeout_factor"]),
             disabled=bool(c["timeout"]),
             help="Over-reduced mechanisms can make a solver (especially flames) hang. "
                  "A run that exceeds the limit is stopped and counted as failed.")
-        c["keep_outputs"] = st.toggle("Keep the outputs/ folder of every run", bool(c["keep_outputs"]))
+        c["job_time_limit"] = t3.number_input(
+            "Per single simulation [s] (0 = none)", 0, 10 ** 7, int(c.get("job_time_limit") or 0),
+            help="A simulation over this limit is stopped and marked failed (reference: the point "
+                 "is dropped; candidate: counts as failed). Optima++ TIME_LIMIT.")
+        st.subheader("Optima++")
+        no_opp = backend_of(c) != "optima"
+        if no_opp:
+            st.caption("Not used by the standalone Cantera backend (saved with the job anyway).")
+        c["optima"] = st.text_input("Executable (relative to the working folder)", c["optima"],
+                                    disabled=no_opp)
+        c["settings_tag"] = st.text_input("SETTINGS_TAG (optional)", c["settings_tag"] or "",
+                                          disabled=no_opp)
+        c["keep_outputs"] = st.toggle("Keep the outputs/ folder of every run", bool(c["keep_outputs"]),
+                                      disabled=no_opp)
 
     st.divider()
     st.subheader("Flame database (Zero-RK flames)")
@@ -965,7 +1023,7 @@ with tab_run:
     pid = running_pid(c["name"])
     log = job_dir(c["name"]) / "gui_run.log"
     r1, r2, r3, r4 = st.columns([1, 1, 1, 3])
-    resume = r4.checkbox("Resume (reuse finished Optima++ runs, e.g. the reference)",
+    resume = r4.checkbox(f"Resume (reuse finished {RUN} runs, e.g. the reference)",
                          value=(job_dir(c["name"]) / "evaluations.json").exists())
     analysis_only = r4.checkbox("Analysis only (reference run + species scores)")
     start = r1.button("▶️ Start", type="primary", disabled=bool(problems) or pid is not None)
